@@ -37,7 +37,7 @@ class CurieTemperature(TemperatureModel):
     compound = ModelType(Compound, required=True)
     parsers = [AutoSentenceParser()]
 
-sb = Snowball(CurieTemperature, tc=0.5, tsim=0.5)
+sb = Snowball(CurieTemperature, tc=0.5, tsim_h=0.5)
 
 class Temperature(TemperatureModel):
     specifier_expression =(I('temperature') | W('T'))
@@ -54,7 +54,7 @@ class BandGap(EnergyModel):
     temperature.model_class.fields['raw_units'].required = False
     parsers = [AutoSentenceParser()]
 
-nested_snowball = Snowball(model=BandGap, tc=0.5, tsim=0.5, max_candidate_combinations=40)
+nested_snowball = Snowball(model=BandGap, tc=0.5, tsim_h=0.5, max_candidate_combinations=40)
 
 
 class TestSnowball(unittest.TestCase):

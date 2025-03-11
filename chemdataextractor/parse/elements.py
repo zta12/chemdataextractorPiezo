@@ -277,7 +277,10 @@ class Word(BaseParserElement):
     def _parse_tokens(self, tokens, i, actions=True):
         token_text = tokens[i][0]
         if token_text == self.match:
-            return [E(self.name or safe_name(tokens[i][1]), token_text)], i + 1
+            element = E(self.name or safe_name(tokens[i][1]), token_text)
+            element.set('start_idx', str(i))
+            element.set('end_idx', str(i + 1))
+            return [element], i + 1
         raise ParseException(tokens, i, 'Expected %s, got %s' % (self.match, token_text), self)
 
 
@@ -296,7 +299,10 @@ class Tag(BaseParserElement):
         token = tokens[i]
         tag = token[self.tag_type]
         if tag == self.match:
-            return [E(self.name or safe_name(tag), token[0])], i + 1
+            element = E(self.name or safe_name(tag), token[0])
+            element.set('start_idx', str(i))
+            element.set('end_idx', str(i + 1))
+            return [element], i + 1
         raise ParseException(tokens, i, 'Expected %s, got %s' % (self.match, tag), self)
 
 
@@ -309,7 +315,10 @@ class IWord(Word):
     def _parse_tokens(self, tokens, i, actions=True):
         token_text = tokens[i][0]
         if token_text.lower() == self.match:
-            return [E(self.name or safe_name(tokens[i][1]), tokens[i][0])], i + 1
+            element = E(self.name or safe_name(tokens[i][1]), token_text)
+            element.set('start_idx', str(i))
+            element.set('end_idx', str(i + 1))
+            return [element], i + 1
         raise ParseException(tokens, i, 'Expected %s, got %s' % (self.match, tokens[i][0]), self)
 
 
@@ -331,7 +340,10 @@ class Regex(BaseParserElement):
         result = self.regex.search(token_text)
         if result:
             text = token_text if self.group is None else result.group(self.group)
-            return [E(self.name or safe_name(tokens[i][1]), text)], i + 1
+            element = E(self.name or safe_name(tokens[i][1]), text)
+            element.set('start_idx', str(i))
+            element.set('end_idx', str(i + 1))
+            return [element], i + 1
         raise ParseException(tokens, i, 'Expected %s, got %s' % (self.pattern, token_text), self)
 
     # Solves issues with deepcopying of records, jm2111
@@ -423,11 +435,27 @@ class And(ParseExpression):
 
     def _parse_tokens(self, tokens, i, actions=True):
         results = []
+        start_idx = None # To track the start index of the first element in the And expression
+        end_idx = None # To track the end index of the last element in the And expression
+
         for e in self.exprs:
             exprresults, i = e.parse(tokens, i)
             if exprresults is not None:
                 results.extend(exprresults)
-        return ([E(self.name, *results)] if self.name else results), i
+                if start_idx is None:
+                    start_idx = i - len(exprresults) # Set the start index of the first element in the And expression
+                end_idx = i # Update end index at last match
+
+        # Optionally create an XML element for the entire And expression
+        if self.name:
+            # Wrap results into a single element
+            combined_element = E(self.name, *results)
+            if results[0].get('start_idx') is not None and results[-1].get('end_idx') is not None:
+                combined_element.set('start_idx', results[0].get('start_idx'))
+                combined_element.set('end_idx', results[-1].get('end_idx'))
+            return [combined_element], i
+        else:
+            return results, i
 
     def __iadd__(self, other):
         if isinstance(other, str):
@@ -719,7 +747,13 @@ class SkipTo(ParseElementEnhance):
         while i <= tokens_length:
             try:
                 self.expr.parse(tokens, i, actions=False)
-                results = [E(safe_name(t[1]), t[0]) for t in tokens[start_i:i]]
+                results = []
+                for token in tokens[start_i:i]:
+                    element = E(safe_name(token[1]), token.text)
+                    element.set('start_idx', str(start_i))
+                    element.set('end_idx', str(start_i+1))
+                    start_i += 1
+                    results.append(element)
                 if self.include:
                     match_result, i = self.expr.parse(tokens, i, actions)
                     if match_result:

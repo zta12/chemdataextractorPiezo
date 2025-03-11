@@ -9,9 +9,10 @@ Extraction pattern object
    Modified by jz449
 """
 
-import re
-from ..parse.elements import I, W, R, Any, And, Start, OneOrMore, Group
-from ..parse.actions import join
+
+# from ..parse.actions import join
+from ..parse.elements import I, Any, And #, W, R, Start, OneOrMore, Group
+
 
 
 class Pattern:
@@ -20,23 +21,26 @@ class Pattern:
     def __init__(self, entities=None,
                  elements=None,
                  label=None,
-                 sentences=None,
                  order=None, 
-                 relations=None, confidence=0):
+                 confidence=0.0):
+
         self.cluster_label = label
         self.elements = elements
         self.entities = entities
         self.number_of_entities = len(order)
         self.order = order
-        self.relations = relations
         self.confidence = confidence
-        self.parse_expression = self.generate_cde_parse_expression()
+        # self.parse_expression = self.generate_cde_parse_expression()
+
 
     def __repr__(self):
+
         return self.to_string()
     
+
     def to_string(self):
-        output_string = ''
+
+        output_string = 'pattern ' + self.cluster_label + ': '
         output_string += ' '.join(self.elements['prefix']['tokens']) + ' '
         if isinstance(self.entities[0].tag, tuple):
             output_string += '(' + ', '.join([i for i in self.entities[0].tag]) + ') '
@@ -48,15 +52,23 @@ class Pattern:
                 output_string += '(' + ', '.join([i for i in self.entities[i+1].tag]) + ') '
             else:
                 output_string += '(' + self.entities[i+1].tag + ') '
-        output_string = output_string
         output_string += ' '.join(self.elements['suffix']['tokens'])
 
         return output_string
     # TODO: Finish this once new parse_expressions are handled
 
-    def generate_cde_parse_expression(self):
+
+    @property
+    def string_like(self):
+
+        return self.to_string()
+
+'''
+    def generate_cde_parse_expression_callum(self):
+
         """Create a CDE parse expression for this extraction pattern
         """
+
         elements = []
         prefix_tokens = self.elements['prefix']['tokens']
         for token in prefix_tokens:
@@ -83,4 +95,7 @@ class Pattern:
         
         final_phrase = And(exprs=elements)
         parse_expression = (final_phrase)('phrase')
+
         return parse_expression
+'''
+

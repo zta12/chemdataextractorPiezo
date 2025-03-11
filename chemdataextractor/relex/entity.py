@@ -3,8 +3,8 @@
 Extraction pattern object
 """
 import copy
-import six
-from ..parse import Group, join
+from ..parse.elements import Group
+from ..parse.actions import join
 
 class Entity(object):
     """A base entity, the fundamental unit of a Relation
@@ -13,6 +13,7 @@ class Entity(object):
 
 
     def __init__(self, text, tag, parse_expression, start ,end):
+
         """Create a new Entity
 
         Arguments:
@@ -22,8 +23,13 @@ class Entity(object):
             start {int} -- The index of the Entity in tokens
             end {int} -- The end index of the entity in tokens
         """
-        self.text = six.text_type(text)
+
+        self.text = text
         self.tag = tag
+        self.end = end
+        self.start = start
+
+        '''
         self.parse_expression = copy.copy(parse_expression)
         self.parse_expression.set_name(None)
 
@@ -33,36 +39,41 @@ class Entity(object):
                     self.parse_expression = Group(self.parse_expression)(sub_tag)
             else:
                 self.parse_expression = Group(self.parse_expression)(self.tag).add_action(join)
-        
-        self.end = end
-        self.start = start
+        '''
+
 
     def __eq__(self, other):
-        if self.text == other.text and self.end == other.end and self.start == other.start:
+
+        if self.text == other.text and self.end == other.end and self.start == other.start and self.tag == other.tag:
             return True
         else:
             return False
 
+
     def __repr__(self):
+
         if isinstance(self.tag, str):
             return '(' + self.text + ',' + self.tag + ',' + str(self.start) + ',' + str(self.end) + ')'
         else:
             return '(' + self.text + ',' + '_'.join([i for i in self.tag]) + ',' + str(self.start) + ',' + str(self.end) + ')'
 
+
     def __str__(self):
+
         return self.__repr__()
     
+
     def serialize(self):
-        
-        output = current = {}
+
         if '__' in self.tag:
-            tag = [i for i in self.tag.split('__')]
-            for i, t in enumerate(tag):
-                if i == len(tag)-1:
-                    current[t] = self.text
-                else:
-                    current[t] = {}
-                current = current[t]
+            output = self.text
+            tags = self.tag.split('__')
+            for i in range(len(tags)-1, -1, -1):
+                temp = {}
+                temp[tags[i]] = output
+                output = temp
         else:
+            output = {}
             output[self.tag] = self.text
+
         return output

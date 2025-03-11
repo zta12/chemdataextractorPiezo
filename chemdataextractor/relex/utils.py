@@ -5,9 +5,10 @@ Various utility functions
 """
 import numpy as np
 from collections import OrderedDict
+from pprint import pprint
 
 
-def match_score(pi, pj, prefix_weight=0.1, middle_weight=0.8, suffix_weight=0.1):
+def match_score(pi, pj, prefix_weight, middle_weight, suffix_weight):
     """ Compute match between phrases using a dot product of vectors
     :param pi Phrase or pattern
     :param pj phrase or pattern
@@ -22,6 +23,7 @@ def match_score(pi, pj, prefix_weight=0.1, middle_weight=0.8, suffix_weight=0.1)
     middles_i = []
     for m in range(0, number_of_middles):
         middles_i.append(pi['middle_' + str(m+1)])
+    # print(middles_i)
 
     suffix_i = pi['suffix']
 
@@ -37,6 +39,7 @@ def match_score(pi, pj, prefix_weight=0.1, middle_weight=0.8, suffix_weight=0.1)
         prefix_dot_prod = 1.0
     else:
         prefix_dot_prod = np.dot(prefix_i, prefix_j)
+    # print(prefix_dot_prod)
 
     middle_dot_prod = []
     for i in range(0, len(middles_i)):
@@ -47,13 +50,17 @@ def match_score(pi, pj, prefix_weight=0.1, middle_weight=0.8, suffix_weight=0.1)
         else:
             m_dot = np.dot(middles_i[i], middles_j[i])
             middle_dot_prod.append(m_dot)
+    # print(middle_dot_prod)
 
     if len(suffix_i) == 0 and len(suffix_j) == 0:
         suffix_dot_prod = 1.0
     else:
         suffix_dot_prod = np.dot(suffix_i, suffix_j)
+    # print(suffix_dot_prod)
 
     sim = (prefix_weight * prefix_dot_prod) + ((middle_weight/number_of_middles)*sum(middle_dot_prod)) + (suffix_weight * suffix_dot_prod)
+    # print(sim, "\n")
+
     return sim
 
 
@@ -75,20 +82,32 @@ def vectorise(phrase, cluster):
         # print("element", element, '\n')
         local_dictionary = OrderedDict()
 
+        '''
         # fill the local dictionary with the cluster tokens
         for token in cluster.dictionaries[element]['token dict']:
             if token in local_dictionary.keys():
                 local_dictionary[token] += 1
             else:
-                local_dictionary[token] = cluster.dictionaries[element]['token dict'][token][0]
+                local_dictionary[token] = 1 # cluster.dictionaries[element]['token dict'][token][0]
         
         # Same for the phrase tokens
         for token in phrase.elements[element]['tokens']:
             if token in local_dictionary.keys():
-                local_dictionary[token] += 1
+                local_dictionary[token] += 1.0
             else:
-                local_dictionary[token] = 1
-        # print(local_dictionary, '\n')
+                local_dictionary[token] = 1.0
+        '''
+
+        # fill the local dictionary with the pattern and phrase tokens
+        for i in [pattern, phrase]:
+            for token in i.elements[element]['tokens']:
+                if token in local_dictionary.keys():
+                    local_dictionary[token] += 1.0
+                else:
+                    local_dictionary[token] = 1.0
+        
+        # pprint(local_dictionary)
+        # print(element, '\n\n')
         
         phrase_element_vector = np.zeros(len(local_dictionary.keys()))
         pattern_element_vector = np.zeros(len(local_dictionary.keys()))
@@ -103,9 +122,13 @@ def vectorise(phrase, cluster):
         phrase_element_vectors[element] = phrase_element_vector / np.linalg.norm(phrase_element_vector)
         pattern_element_vectors[element] = pattern_element_vector / np.linalg.norm(pattern_element_vector)
     
-    # print(phrase_element_vectors)
-    # print(pattern_element_vectors)
+    # pprint(phrase_element_vectors)
+    # print('phrase_element_vectors\n')
+    # pprint(pattern_element_vectors)
+    # print('pattern_element_vectors\n')
+
     return phrase_element_vectors, pattern_element_vectors
+
 
 def match(phrase, cluster, prefix_weight, middles_weight, suffix_weight):
     """Vectorise the phrase against this cluster to determine the match score
@@ -119,8 +142,10 @@ def match(phrase, cluster, prefix_weight, middles_weight, suffix_weight):
 
     phrase_vectors, pattern_vectors = vectorise(phrase, cluster)
     score = match_score(phrase_vectors, pattern_vectors, prefix_weight, middles_weight, suffix_weight)
-    # print(score)
+    # print(phrase, '\n\n', cluster.pattern, '\n')
+    # print("similarity = ", score)
     return score
+
 
 def mode_rows(a):
     """
@@ -137,6 +162,7 @@ def mode_rows(a):
     largest_count_id = ids[count.argmax()]
     most_frequent_row = a[largest_count_id]
     return most_frequent_row
+
 
 def KnuthMorrisPratt(text, pattern):
     """Yields all starting positions of copies of the pattern in the text.
@@ -171,8 +197,36 @@ def KnuthMorrisPratt(text, pattern):
         if matchLen == len(pattern):
             yield startPos
 
+
 def subfinder(mylist, pattern):
     for i in range(len(mylist)):
         if mylist[i] == pattern[0] and mylist[i:i+len(pattern)] == pattern:
             return (i, i+len(pattern))
     return None, None
+
+
+def find_start(tokens, pattern):
+
+    '''
+    a replacement for KnuthMorrisPratt, buggy
+    '''
+
+    start_pos = []
+    pos = -1
+    while True:
+        try:
+            pos = tokens.index(pattern[0], pos+1)
+            if len(pattern) == 1:
+                start_pos.append(pos)
+            else:
+                for i in range(1, len(pattern)):
+                    try:
+                        if tokens[pos+i] == pattern[i]:
+                            start_pos.append(pos)
+                    except IndexError: # text may not have enough length to compare with all patterns
+                        pass
+        except ValueError:
+            # print(pattern[0], tokens[pos+1:])
+            break
+    
+    return set(start_pos)

@@ -96,6 +96,10 @@ def _clean_units_results(tokens, start, result):
     texts = []
     if len(result) > 0:
         # Get text for each element
+        # Add start index and end index for Snowball position
+        start_idx = int(result[0].get('start_idx'))
+        end_idx = int(result[0].get('end_idx'))
+
         for e in result:
             for child in e.iter():
                 if child.text is not None:
@@ -147,7 +151,11 @@ def _clean_units_results(tokens, start, result):
         if new_text[-1] in ["-", "–", "−"]:
             new_text = new_text[:-1]
 
-        return [E(result[0].tag, new_text)]
+        element = E(result[0].tag, new_text)
+        element.set("start_idx", str(start_idx))
+        element.set("end_idx", str(end_idx))
+
+        return [element]
 
 
 def construct_category_element(category_dict):
