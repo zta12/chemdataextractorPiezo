@@ -21,7 +21,6 @@ from.entity import Entity
 from .phrase import Phrase
 from .cluster import Cluster
 from .pattern import Pattern
-from .order import Order
 
 
 __title__ = 'ChemDataExtractor'
