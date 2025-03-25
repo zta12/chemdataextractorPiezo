@@ -33,6 +33,7 @@ from .base import BaseSentenceParser, BaseParser, BaseTableParser
 
 from lxml.builder import E
 import xml.etree.ElementTree as etree
+from lxml.etree import tounicode
 
 log = logging.getLogger(__name__)
 
@@ -90,6 +91,7 @@ def _clean_units_results(tokens, start, result):
     Action to remove unmatched brackets
     """
     # Configure the following for all bracket types that should be matched
+    # print(tounicode(result[0]))
     brackets = {"{": 0, "(": 0, "[": 0}
     bracket_matches = {"}": "{", ")": "(", "]": "["}
 
@@ -97,8 +99,8 @@ def _clean_units_results(tokens, start, result):
     if len(result) > 0:
         # Get text for each element
         # Add start index and end index for Snowball position
-        start_idx = int(result[0].get('start_idx'))
-        end_idx = int(result[0].get('end_idx'))
+        # start_idx = int(result[0].get('start_idx'))
+        # end_idx = int(result[0].get('end_idx'))
 
         for e in result:
             for child in e.iter():
@@ -147,13 +149,13 @@ def _clean_units_results(tokens, start, result):
                         new_cleaned_texts.append(el)
                 cleaned_texts = list(reversed(new_cleaned_texts))
 
-        new_text = ''.join(cleaned_texts)
+        new_text = ' '.join(cleaned_texts)
         if new_text[-1] in ["-", "–", "−"]:
             new_text = new_text[:-1]
 
         element = E(result[0].tag, new_text)
-        element.set("start_idx", str(start_idx))
-        element.set("end_idx", str(end_idx))
+        # element.set("start_idx", str(start_idx))
+        # element.set("end_idx", str(end_idx))
 
         return [element]
 

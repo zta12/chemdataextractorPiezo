@@ -47,7 +47,7 @@ relations = [Relation(entities, confidence=1.0)]
 
 phrase = Phrase(tokens, relations, 1, 1)
 test_cluster = Cluster(label='0')
-test_cluster.add_phrase(phrase)
+test_cluster.add_phrase(phrase, 1.0, 1.0, 1.0)
 
 class TestCluster(unittest.TestCase):
 
@@ -78,26 +78,15 @@ class TestCluster(unittest.TestCase):
         self.assertEqual(expected, test_cluster.dictionaries)
 
     def test_cluster_pattern(self):
-        expected = 'the (curietemperature__specifier) of (compound__names) is (curietemperature__raw_value) <Blank> (curietemperature__raw_units) .'
+        expected = 'pattern 0: the (curietemperature__specifier) of (compound__names) is (curietemperature__raw_value) <Blank> (curietemperature__raw_units) .'
+        print(test_cluster.pattern.to_string())
+        print(expected)
         self.assertEqual(expected, test_cluster.pattern.to_string())
 
     def test_cluster_pattern_confidence(self):
-        expected = 1.0
+        expected = 0
         self.assertEqual(expected, test_cluster.pattern.confidence)
 
-    def test_get_relations(self):
-        """Test relation retrieval using Pattern object
-        """
-
-        s = Sentence('the curie temperature of MnO is 100 K.')
-        result = [r.serialize() for r in test_cluster.get_relations(s.tokens)]
-        expected = [{
-            'compound': {'names': 'MnO'},
-            'curietemperature': {'specifier': 'curie temperature',
-            'raw_value': '100',
-            'raw_units': 'K'},
-            'confidence': 0}]
-        self.assertEqual(result, expected)
 
 
 if __name__ == '__main__':

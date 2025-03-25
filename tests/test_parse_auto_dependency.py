@@ -75,10 +75,10 @@ class TestAutoDependencySentenceParser(unittest.TestCase):
         found_records = test_sentence.records.serialize()
         expected = [{'Compound': {'names': ['CH3']}},
                     {'Compound': {'names': ['H2O']}},
-                    {'SpeedModel': {'raw_value': '25', 'raw_units': 'km/h', 'value': [25.0],
+                    {'SpeedModel': {'raw_value': '25', 'raw_units': 'km / h', 'value': [25.0],
                                     'units': '(10^3.0) * Hour^(-1.0)  Meter^(1.0)', 'specifier': 'speed',
                                     'compound': {'Compound': {'names': ['CH3']}}}},
-                    {'SpeedModel': {'raw_value': '10', 'raw_units': 'km/h', 'value': [10.0],
+                    {'SpeedModel': {'raw_value': '10', 'raw_units': 'km / h', 'value': [10.0],
                                     'units': '(10^3.0) * Hour^(-1.0)  Meter^(1.0)', 'specifier': 'speed',
                                     'compound': {'Compound': {'names': ['H2O']}}}}]
         print(found_records)

@@ -75,7 +75,7 @@ class TestAutoRules(unittest.TestCase):
         results_list = []
         for result in results:
             results_list.append(etree.tostring(result[0]))
-        expected = [b'<raw_units>m/s</raw_units>']
+        expected = [b'<raw_units>m / s</raw_units>']
         self.assertEqual(expected, results_list)
 
     def test_unit_element_2(self):
@@ -85,7 +85,7 @@ class TestAutoRules(unittest.TestCase):
         results_list = []
         for result in results:
             results_list.append(etree.tostring(result[0]))
-        expected = [b'<raw_units>J/(kgK)</raw_units>']
+        expected = [b'<raw_units>J / ( kgK )</raw_units>']
         self.assertEqual(expected, results_list)
 
     def test_unit_element_3(self):
@@ -96,7 +96,7 @@ class TestAutoRules(unittest.TestCase):
         results_list = []
         for result in results:
             results_list.append(etree.tostring(result[0]))
-        expected = [b'<raw_units>J/kg-K</raw_units>']
+        expected = [b'<raw_units>J / kg - K</raw_units>']
         self.assertEqual(expected, results_list)
 
     def test_unit_element_nospace(self):
@@ -106,7 +106,7 @@ class TestAutoRules(unittest.TestCase):
         results_list = []
         for result in results:
             results_list.append(etree.tostring(result[0]))
-        expected = [b'<raw_units>m2/s</raw_units>']
+        expected = [b'<raw_units>m2 / s</raw_units>']
         self.assertEqual(expected, results_list)
 
     def test_value_element(self):
@@ -157,7 +157,7 @@ class TestAutoSentenceParser(unittest.TestCase):
         test_sentence.models = [SpeedModel]
         found_records = test_sentence.records.serialize()
         expected = [{'Compound': {'names': ['CH3']}},
-                    {'SpeedModel': {'raw_value': '25', 'raw_units': 'km/h', 'value': [25.0],
+                    {'SpeedModel': {'raw_value': '25', 'raw_units': 'km / h', 'value': [25.0],
                                     'units': '(10^3.0) * Hour^(-1.0)  Meter^(1.0)', 'specifier': 'speed',
                                     'compound': {'Compound': {'names': ['CH3']}}}}]
         self.assertEqual(found_records, expected)

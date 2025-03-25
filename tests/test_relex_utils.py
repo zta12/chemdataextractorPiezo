@@ -44,8 +44,8 @@ class TestRelexUtils(unittest.TestCase):
         entities = [Entity('BiFeO3', ('compound', 'names'), names_only, 0, 1), Entity('1103', 'raw_value', value, 2,3), Entity('K', 'raw_units', units, 2,3)]
         rel1 = [Relation(entities, 1.0)]
         phrase = Phrase(s1.raw_tokens, rel1, prefix_length=1, suffix_length=1)
-        cluster = Cluster(label=0, learning_rate=0.5)
-        cluster.add_phrase(phrase)
+        cluster = Cluster(label=0)
+        cluster.add_phrase(phrase, 1.0, 1.0, 1.0)
         similarity = match(phrase, cluster, prefix_weight=0.1, middles_weight=0.8, suffix_weight=0.1)
         expected = 1.0
         self.assertEqual(similarity, expected)

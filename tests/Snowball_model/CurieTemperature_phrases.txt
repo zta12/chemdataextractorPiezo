@@ -1,0 +1,3 @@
+Model contains 1 unclustered phrases.
+
+The Curie temperature of BiFeO3 is 1103 K | confidence = 1.00000

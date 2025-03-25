@@ -1,0 +1,7 @@
+Cluster set contains 1 clusters.
+
+Cluster 0 contains 2 phrases:
+	confidence = 1.00000 | Si has a band gap of 1.1 eV at an applied temperature of 300 K .
+	confidence = 0.95556 | MnO has a band gap of 5 eV in an applied temperature of 700 K .
+Confidence score = 0.99407 | centroid pattern = pattern 0: <Blank> (compound__names) has a (bandgap__specifier) of (bandgap__raw_value) <Blank> (bandgap__raw_units) in an applied (temperature__specifier) of (temperature__raw_value) <Blank> (temperature__raw_units) .
+

@@ -1,0 +1,3 @@
+Model contains 1 unclustered phrases.
+
+Si has a band gap of 1.1 eV at an applied temperature of 300 K . | confidence = 1.00000

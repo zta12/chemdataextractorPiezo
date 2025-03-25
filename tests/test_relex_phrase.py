@@ -49,7 +49,7 @@ class TestPhrase(unittest.TestCase):
             Entity('phrase', 'what', I('phrase'), 4, 5)]
         relations = [Relation(entities, confidence=1.0)]
         phrase = Phrase(tokens, relations, 1, 1)
-        expected = '<Blank> (who) is a test (what) <Blank>'
+        expected = 'phrase 0: <Blank> (who) is a test (what) <Blank>'
         self.assertEqual(phrase.to_string(), expected)
     
     def test_phrase_order(self):
@@ -59,8 +59,8 @@ class TestPhrase(unittest.TestCase):
             Entity('phrase', 'what', I('phrase'), 4, 5)]
         relations = [Relation(entities, confidence=1.0)]
         phrase = Phrase(tokens, relations, 1, 1)
-        expected = ['who', 'what']
-        self.assertEqual(phrase.order, expected)
+        expected = '<who, what>'
+        self.assertEqual(str(phrase.order), expected)
         self.assertEqual(phrase.number_of_entities, 2)
     
     def test_phrase_multiple_relations(self):
@@ -73,8 +73,8 @@ class TestPhrase(unittest.TestCase):
         relations = [Relation(entities[0:2], confidence=1.0), Relation(entities[2:], confidence=1.0)]
 
         phrase = Phrase(tokens, relations, 1, 1)
-        expected = ['who', 'what', 'who', 'what']
-        self.assertEqual(phrase.order, expected)
+        expected = '<who, what, who, what>'
+        self.assertEqual(str(phrase.order), expected)
         self.assertEqual(phrase.number_of_entities, 4)
 
     def test_phrase_multiple_relations_2(self):
@@ -87,7 +87,7 @@ class TestPhrase(unittest.TestCase):
         relations = [Relation(entities[0:2], confidence=1.0), Relation(entities[2:], confidence=1.0)]
 
         phrase = Phrase(tokens, relations, 1, 1)
-        expected = '<Blank> (who) is a test (what) but (who) <Blank> (what) is'
+        expected = 'phrase 0: <Blank> (who) is a test (what) but (who) <Blank> (what) is'
         self.assertEqual(phrase.to_string(), expected)
 
     def test_phrase_elements(self):

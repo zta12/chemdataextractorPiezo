@@ -30,38 +30,23 @@ def flatten(tokens, start, result):
 def join(tokens, start, result):
     """Join tokens into a single string with spaces between."""
     texts = []
-    start_idx = result[0].get('start_idx')
-    end_idx = result[-1].get('end_idx')
-
     if len(result) > 0:
         for e in result:
             for child in e.iter():
                 if child.text is not None:
                     texts.append(child.text)
-
-        element = E(result[0].tag, ' '.join(texts))
-        if start_idx is not None and end_idx is not None:
-            element.set('start_idx', start_idx)
-            element.set('end_idx', end_idx)
-        return [element]
+        return [E(result[0].tag, ' '.join(texts))]
 
 
 def merge(tokens, start, result):
     """Join tokens into a single string with no spaces."""
     texts = []
-    start_idx = result[0].get('start_idx')
-    end_idx = result[-1].get('end_idx')
     if len(result) > 0:
         for e in result:
             for child in e.iter():
                 if child.text is not None:
                     texts.append(child.text)
-
-        element = E(result[0].tag, ''.join(texts))
-        if start_idx is not None and end_idx is not None:
-            element.set('start_idx', start_idx)
-            element.set('end_idx', end_idx)
-        return [element]
+        return [E(result[0].tag, ''.join(texts))]
 
 
 def strip_stop(tokens, start, result):
