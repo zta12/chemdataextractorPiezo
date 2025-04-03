@@ -9,11 +9,11 @@ from __future__ import print_function
 from __future__ import unicode_literals
 
 from .tag import EnsembleTagger
-from .hf_replaced_tagger import _AllenNlpTokenTagger, ProcessedTextTagger
-from .hf_replaced_tagger import BertCrfTagger
+from .bertcrf_tagger import _BertCrfTokenTagger, ProcessedTextTagger
+from .bertcrf_tagger import BertCrfTagger
 
 
-tokentagger = _AllenNlpTokenTagger()
+tokentagger = _BertCrfTokenTagger()
 processtagger = ProcessedTextTagger()
 
 
@@ -23,7 +23,9 @@ class CemTagger(EnsembleTagger):
     that uses a tagger based on BERT with a Conditional Random Field to constrain the outputs.
     More details in the paper (https://pubs.acs.org/doi/full/10.1021/acs.jcim.1c01199).
     """
-    taggers = [tokentagger,
-               processtagger,
-               BertCrfTagger(),
-              ]
+
+    taggers = [
+        tokentagger,
+        processtagger,
+        BertCrfTagger(),
+    ]
