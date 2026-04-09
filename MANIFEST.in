@@ -1,11 +1,16 @@
 include CHANGELOG.md
-include CONTRIBUTING.md
 include LICENSE
-include README.rst
+include README.md
 include requirements.txt
 recursive-include examples *.ipynb
 recursive-include requirements *
 recursive-include scripts *
 recursive-include tests *
+exclude chemdataextractor/doc/text_org.py
+exclude tests/.DS_Store
+exclude tests/log.txt
+exclude tests/Snowball_model/.DS_Store
+exclude tests/tde_log.txt
+prune chemdataextractor/relex_org
 prune examples/.ipynb_checkpoints
 global-exclude *.py[cod] __pycache__ *.so *.dylib

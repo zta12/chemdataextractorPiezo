@@ -1,0 +1,866 @@
+Cluster set contains 214 clusters.
+
+Cluster 0 contains 2 phrases:
+	confidence = 1.00000 | The BFBT - BZT -0.3 mol % LC ceramics exhibit the best electric properties d33 = 184 pC / N , kP = 0.357 , Qm = 35.687 and tanδ = 0.043 .
+	confidence = 1.00000 | The BFBT - BZT -2 % LC ceramics exhibit the best electric properties d33 = 184 pC / N , kP = 0.357 , Qm = 35.687 and tanδ = 0.043 .
+Confidence score = 1.00000 | centroid pattern = pattern 0: The (compound__names) exhibit the best electric properties d33 = 184 pC / N , kP = 0.357 , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) and
+
+Cluster 1 contains 1 phrases:
+	confidence = 1.00000 | Additionally , the Ho : CNGS also possesses a large electromechanical coupling factor k12 ( 11.11 % ) and a high mechanical quality factor Qm ( 19,031.37 ) , making it an important choice for preparing piezoelectric sensors .
+Confidence score = 1.00000 | centroid pattern = pattern 1: : (compound__names) also possesses a large electromechanical coupling factor k12 ( 11.11 % ) and a high mechanical quality factor (mechanicalqualityfactor__specifier) ( (mechanicalqualityfactor__raw_value) )
+
+Cluster 2 contains 1 phrases:
+	confidence = 1.00000 | PZT – ZnO composites provided Qm values near 580 , consistent with defect - mediated hardening .
+Confidence score = 1.00000 | centroid pattern = pattern 2: <Blank> (compound__names) provided (mechanicalqualityfactor__specifier) values near (mechanicalqualityfactor__raw_value) ,
+
+Cluster 3 contains 1 phrases:
+	confidence = 1.00000 | In addition , the 0.36BS -0.64 PT ceramics calcined at 800 °C exhibited good piezoelectric properties with a d33 of 475 pC / N , g33 of 31×10−3 Vm / N , kp of 60.2 % , and Qm of 18 .
+Confidence score = 1.00000 | centroid pattern = pattern 3: the (compound__names) calcined at 800 °C exhibited good piezoelectric properties with a d33 of 475 pC / N , g33 of 31×10−3 Vm / N , kp of 60.2 % , and (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 4 contains 1 phrases:
+	confidence = 1.00000 | The MnO2 - containing Ba ( Zr , Ti ) O3 samples maintained Qm values within the 650 – 700 range .
+Confidence score = 1.00000 | centroid pattern = pattern 4: The (compound__names) samples maintained (mechanicalqualityfactor__specifier) values within the (mechanicalqualityfactor__raw_value) range
+
+Cluster 5 contains 1 phrases:
+	confidence = 1.00000 | In particular , the 0.36BS -0.64 PT ceramic calcined at 700 °C exhibited excellent piezoelectric properties with a d33 of 531 pC / N , g33 of 41×10−3 Vm / N , kp of 61.8 % , and Qm of 16 .
+Confidence score = 1.00000 | centroid pattern = pattern 5: the (compound__names) calcined at 700 °C exhibited excellent piezoelectric properties with a d33 of 531 pC / N , g33 of 41×10−3 Vm / N , kp of 61.8 % , and (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 6 contains 1 phrases:
+	confidence = 1.00000 | W . Wang et al . change the PT content on the basis of 0.2PMgN - PS - PT to optimize the Qm value to about 690 , while the d33 value also increases to 380 pC / N , achieving a better comprehesive piezoelectric properties than that of PZT -4 ceramics .
+Confidence score = 1.00000 | centroid pattern = pattern 6: of (compound__names) to optimize the (mechanicalqualityfactor__specifier) value to about (mechanicalqualityfactor__raw_value) ,
+
+Cluster 7 contains 1 phrases:
+	confidence = 1.00000 | The Zr - rich PZT exhibited a steady - state Qm around 920 after repeated testing .
+Confidence score = 1.00000 | centroid pattern = pattern 7: The (compound__names) exhibited a steady - state (mechanicalqualityfactor__specifier) around (mechanicalqualityfactor__raw_value) after
+
+Cluster 8 contains 1 phrases:
+	confidence = 1.00000 | For undoped PIN - PMN - PT ceramic , the Qm value is only 85 .
+Confidence score = 1.00000 | centroid pattern = pattern 8: For (compound__names) , the (mechanicalqualityfactor__specifier) value is only (mechanicalqualityfactor__raw_value) .
+
+Cluster 9 contains 1 phrases:
+	confidence = 1.00000 | SBT has a Curie temperature of 280 °C , piezoelectric coefficient ( d33 ) of 25 pC / N , electromechanical coupling factor k33 of ≈15 % ( and kp ≈ 7 % ) and mechanical quality factor ( Qm ) as high as 1400 .
+Confidence score = 1.00000 | centroid pattern = pattern 9: <Blank> (compound__names) has a Curie temperature of 280 °C , piezoelectric coefficient ( d33 ) of 25 pC / N , electromechanical coupling factor k33 of ≈15 % ( and kp ≈ 7 % ) and mechanical quality factor ( (mechanicalqualityfactor__specifier) ) as high as (mechanicalqualityfactor__raw_value) .
+
+Cluster 10 contains 1 phrases:
+	confidence = 1.00000 | An optimal performance was attained in 4Mn -2Sm - PMN - PZT ceramics with Qm = 1720 , d33 = 450 pC / N , ε = 2720 and kp = 0.54 .
+Confidence score = 1.00000 | centroid pattern = pattern 10: in (compound__names) with (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 11 contains 1 phrases:
+	confidence = 1.00000 | It can be seen that the 0.75BFMx -0.25BT ceramics render a similar increase in d33 , Kp , and Qm , which increases from 71 pC / N , 0.23 , and 43 - 141 pC / N , 0.35 , 197 , respectively , as x increases from 0 to 0.015 . The tanδ decreases from 0.035 ( x = 0 ) to around 0.01 ( x = 0.02 ) , which is much lower than reported results .
+Confidence score = 1.00000 | centroid pattern = pattern 11: the (compound__names) render a similar increase in d33 , Kp , and (mechanicalqualityfactor__specifier) , which increases from 71 pC / N , 0.23 , and 43 - 141 pC / N , 0.35 , (mechanicalqualityfactor__raw_value) ,
+
+Cluster 12 contains 1 phrases:
+	confidence = 1.00000 | NKLxN ceramics sintered at 950 ℃ with x = 0.05 exhibited the following excellent piezoelectric properties : kp ： 50 % ( 34 % ) ; kt ： 53 % ( 40 % ) ; Qm ： 168 ( 112 ) ; d33 ： 150 pC / N ( 80 pC / N ) ; and tanδ ： 4 % ( 8 % ) .
+Confidence score = 1.00000 | centroid pattern = pattern 12: <Blank> (compound__names) sintered at 950 ℃ with x = 0.05 exhibited the following excellent piezoelectric properties : kp ： 50 % ( 34 % ) ; kt ： 53 % ( 40 % ) ; (mechanicalqualityfactor__specifier) ： (mechanicalqualityfactor__raw_value) ;
+
+Cluster 13 contains 1 phrases:
+	confidence = 1.00000 | Leng et al . prepared textured 0.24Pb ( In1 / 2Nb1 / 2 ) O3 - 0.42Pb ( Mg1 / 3Nb2 / 3 ) O3 - 0.34PbTiO3 - xBaTiO3 ( PIN - PMN - PT - xBT ， textured - xBT ) ceramics doped with TGG and MnO2 , which exhibited a significant < 001 > orientation and fine domain structure ( see Fig . 7 ( a ) ) , resulting in a notable improvement in performance ( d33 = 517 pC / N , Qm = 1147 , tan δ = 0.49 % ) .
+Confidence score = 1.00000 | centroid pattern = pattern 13: prepared (compound__names) doped with TGG and MnO2 , which exhibited a significant < 001 > orientation and fine domain structure ( see Fig . 7 ( a ) ) , resulting in a notable improvement in performance ( d33 = 517 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 14 contains 1 phrases:
+	confidence = 1.00000 | Under identical poling fields , the co - doped PZT specimen produced Qm ≈ 770 .
+Confidence score = 1.00000 | centroid pattern = pattern 14: - (compound__names) specimen produced (mechanicalqualityfactor__specifier) ≈ (mechanicalqualityfactor__raw_value) .
+
+Cluster 15 contains 1 phrases:
+	confidence = 1.00000 | % mol Nd2O3 - doped PNN - PHT ceramics exhibit excellent electrical properties , but they also show improved losses ( Qm = 133 and tanδ = 1.94 % ) .
+Confidence score = 1.00000 | centroid pattern = pattern 15: mol (compound__names) exhibit excellent electrical properties , but they also show improved losses ( (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) and
+
+Cluster 16 contains 1 phrases:
+	confidence = 1.00000 | The 0.94Bi0.5Na0.5TiO3 – 0.06BaTiO3 composition exhibited a Qm of 300 .
+Confidence score = 1.00000 | centroid pattern = pattern 16: The (compound__names) composition exhibited a (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 17 contains 1 phrases:
+	confidence = 1.00000 | LiTaO3 - modified PZT showed Qm nearly 600 , slightly higher than the undoped base .
+Confidence score = 1.00000 | centroid pattern = pattern 17: <Blank> (compound__names) showed (mechanicalqualityfactor__specifier) nearly (mechanicalqualityfactor__raw_value) ,
+
+Cluster 18 contains 1 phrases:
+	confidence = 1.00000 | At the calcination temperature of 700 °C , the liquid phase - sintered 0.36BS -0.64 PT ceramic with BP exhibited excellent piezoelectric properties with a d33 of 531 pC / N , g33 of 41×10−3 Vm / N , kp of 61.8 % , and Qm of 16 .
+Confidence score = 1.00000 | centroid pattern = pattern 18: sintered (compound__names) exhibited excellent piezoelectric properties with a d33 of 531 pC / N , g33 of 41×10−3 Vm / N , kp of 61.8 % , and (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 19 contains 1 phrases:
+	confidence = 1.00000 | BaTiO3 doped with Mn showed improved mechanical response , with Qm reported near 680 .
+Confidence score = 1.00000 | centroid pattern = pattern 19: <Blank> (compound__names) showed improved mechanical response , with (mechanicalqualityfactor__specifier) reported near (mechanicalqualityfactor__raw_value) .
+
+Cluster 20 contains 1 phrases:
+	confidence = 1.00000 | Compared with undoped PZT ( Qm = 450 ) , Fe - doping doubled the factor to roughly 930 .
+Confidence score = 1.00000 | centroid pattern = pattern 20: with (compound__names) <Blank> (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 21 contains 1 phrases:
+	confidence = 1.00000 | The highest value of FOM occurs at the PMS - PZT ceramics with x = 0.5 wt % additive at 900 °C sintering temperature , while the d33 and Qm were 343 pC / N and 1016 accordingly .
+Confidence score = 1.00000 | centroid pattern = pattern 21: the (compound__names) with x = 0.5 wt % additive at 900 °C sintering temperature , while the d33 and (mechanicalqualityfactor__specifier) were 343 pC / N and (mechanicalqualityfactor__raw_value) accordingly
+
+Cluster 22 contains 1 phrases:
+	confidence = 1.00000 | The MnO2 - added Bi0.5Na0.5TiO3 system possessed a Qm of 420 .
+Confidence score = 1.00000 | centroid pattern = pattern 22: The (compound__names) system possessed a (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 23 contains 1 phrases:
+	confidence = 1.00000 | The untextured 0.36BSS -0.64PT ceramic , of MPB composition , exhibited a high εT33 / ε0 value of 2384 and good piezoelectric properties of d33 of 617 pC / N , kp of 56.5 % , Qm of 16 , and g33 of 29 × 10−3 Vm / N .
+Confidence score = 1.00000 | centroid pattern = pattern 23: The (compound__names) , of MPB composition , exhibited a high εT33 / ε0 value of 2384 and good piezoelectric properties of d33 of 617 pC / N , kp of 56.5 % , (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 24 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor of PZT ceramics was measured to be Qm = 850 .
+Confidence score = 1.00000 | centroid pattern = pattern 24: of (compound__names) was measured to be (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 25 contains 1 phrases:
+	confidence = 1.00000 | For Mn - modified BaTiO3 , the measured Qm reached nearly 700 under the same poling conditions .
+Confidence score = 1.00000 | centroid pattern = pattern 25: For (compound__names) , the measured (mechanicalqualityfactor__specifier) reached nearly (mechanicalqualityfactor__raw_value) under
+
+Cluster 26 contains 1 phrases:
+	confidence = 1.00000 | Of particular interest is that the BCT - Mn ceramics showed comparable d33 and Qm values to that of “ hard ” PZT8 ceramics , being on the order of 190 pC / N and 1020 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 26: the (compound__names) showed comparable d33 and (mechanicalqualityfactor__specifier) values to that of “ hard ” PZT8 ceramics , being on the order of 190 pC / N and (mechanicalqualityfactor__raw_value) ,
+
+Cluster 27 contains 1 phrases:
+	confidence = 1.00000 | Our findings demonstrate that the 2 mol % Mn - doped 0.77PMN -0.23PT composition with 1.5 vol % BaTiO3 ( BT ) seeds subjected to both ( 001 ) texturing and oxygen sintering exhibits superior piezoelectric properties , including a d33 value of 455 pC / N , Qm of 1466 , and vibration velocity ( vb ) of 0.45 m / s .
+Confidence score = 1.00000 | centroid pattern = pattern 27: the (compound__names) composition with 1.5 vol % BaTiO3 ( BT ) seeds subjected to both ( 001 ) texturing and oxygen sintering exhibits superior piezoelectric properties , including a d33 value of 455 pC / N , (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 28 contains 1 phrases:
+	confidence = 1.00000 | Cu – Mn co - doped PZT consistently gave Qm around 770 under field cycling .
+Confidence score = 1.00000 | centroid pattern = pattern 28: <Blank> (compound__names) consistently gave (mechanicalqualityfactor__specifier) around (mechanicalqualityfactor__raw_value) under
+
+Cluster 29 contains 1 phrases:
+	confidence = 1.00000 | The LiNbO3 crystal exhibited superior mechanical quality , with Qm approaching 1200 units .
+Confidence score = 1.00000 | centroid pattern = pattern 29: The (compound__names) exhibited superior mechanical quality , with (mechanicalqualityfactor__specifier) approaching (mechanicalqualityfactor__raw_value) units
+
+Cluster 30 contains 1 phrases:
+	confidence = 1.00000 | Similarly , Yu et al . reported that the addition of MnO2 into the 0.12 Pb ( Ni1 / 3Sb2 / 3 ) O3 - 0.48PbTiO3 - 0.40PbZrO3 system increased the density of the ceramics and simultaneously achieved an increase in kp to 68 % and Qm to 181 [ ] .
+Confidence score = 1.00000 | centroid pattern = pattern 30: 0.12 (compound__names) system increased the density of the ceramics and simultaneously achieved an increase in kp to 68 % and (mechanicalqualityfactor__specifier) to (mechanicalqualityfactor__raw_value) [
+
+Cluster 31 contains 1 phrases:
+	confidence = 1.00000 | With increasing SFN content , Kp , Qm , d31 , and g31 increase at ï¬�rst and reach the maximum values at 0.08 wt . % content , which are 67.10 % , 326 , 119 pC / N , 0.016 mV / N , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 31: increasing (compound__names) content , Kp , (mechanicalqualityfactor__specifier) , d31 , and g31 increase at ï¬�rst and reach the maximum values at 0.08 wt . % content , which are 67.10 % , (mechanicalqualityfactor__raw_value) ,
+
+Cluster 32 contains 1 phrases:
+	confidence = 1.00000 | This has seen a resurgence in research efforts targeting lead - free ceramic PTs , with promising properties that can potentially rival PZT ( e . g . KNN - KCT - Mn ceramics with Qm of 1900 and planar coupling factor of 0.4 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 32: . (compound__names) with (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) and
+
+Cluster 33 contains 1 phrases:
+	confidence = 1.00000 | The specimen doped with 3 mol % Mn exhibited excellent piezoelectric properties , featuring d33 = 345 pC / N , Qm = 1159 , and Tc = 207°C , accompanied by a high vibration velocity of 0.6 m / s at 7.14 kV / m under the equilibrium ΔT conditions below 20°C .
+Confidence score = 1.00000 | centroid pattern = pattern 33: with (compound__names) exhibited excellent piezoelectric properties , featuring d33 = 345 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 34 contains 1 phrases:
+	confidence = 1.00000 | For example , the KNN - KCN ceramics have a high Qm ( 1500 ) , but low d33 ( 90 pC / N ) [ ] .
+Confidence score = 1.00000 | centroid pattern = pattern 34: the (compound__names) have a high (mechanicalqualityfactor__specifier) ( (mechanicalqualityfactor__raw_value) )
+
+Cluster 35 contains 1 phrases:
+	confidence = 1.00000 | The Mn - doped 23PT piezoelectric ceramic was selected for the TGG process , which displayed enhanced properties ( d33 = 271 pC / N , Qm = 2659 , Tc = 121 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 35: The (compound__names) piezoelectric ceramic was selected for the TGG process , which displayed enhanced properties ( d33 = 271 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 36 contains 1 phrases:
+	confidence = 1.00000 | Under high - field conditions , Fe – PZT preserved Qm close to 1150 .
+Confidence score = 1.00000 | centroid pattern = pattern 36: , (compound__names) preserved (mechanicalqualityfactor__specifier) close to (mechanicalqualityfactor__raw_value) .
+
+Cluster 37 contains 1 phrases:
+	confidence = 1.00000 | For the Mn - doped BaTiO3 sample , Qm reached 670 after sintering at 1250 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 37: the (compound__names) sample , (mechanicalqualityfactor__specifier) reached (mechanicalqualityfactor__raw_value) after
+
+Cluster 38 contains 1 phrases:
+	confidence = 1.00000 | Ba ( Li , La ) TiO3 ceramics possess a high d33 ( 272 pC / N ) and Qm ( 2050 ) [ ] , but the low depolarization temperature ( 108 °C ) .
+Confidence score = 1.00000 | centroid pattern = pattern 38: <Blank> (compound__names) possess a high d33 ( 272 pC / N ) and (mechanicalqualityfactor__specifier) ( (mechanicalqualityfactor__raw_value) )
+
+Cluster 39 contains 1 phrases:
+	confidence = 1.00000 | Comparatively speaking , the partial oxalate route synthesized 0.25BNT -0.75PZT ceramics present better comprehensive performance , especially ferroelectric and piezoelectric properties , in which Tm = 232 °C ( 10 kHz ) , εm = 10963 ( 10 kHz ) , remnant polarization Pr = 26.14 μC / cm2 , coercive electric field Ec = 15.61 kV / cm , piezoelectric constant d33 = 521 pC / N , converse piezoelectric constant d33 * = 553.3 p . m . / V , Kp = 47.1 % , and mechanical quality factor Qm = 21.6 .
+Confidence score = 1.00000 | centroid pattern = pattern 39: synthesized (compound__names) present better comprehensive performance , especially ferroelectric and piezoelectric properties , in which Tm = 232 °C ( 10 kHz ) , εm = 10963 ( 10 kHz ) , remnant polarization Pr = 26.14 μC / cm2 , coercive electric field Ec = 15.61 kV / cm , piezoelectric constant d33 = 521 pC / N , converse piezoelectric constant d33 * = 553.3 p . m . / V , Kp = 47.1 % , and mechanical quality factor (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 40 contains 1 phrases:
+	confidence = 1.00000 | The Fe - doped PbTiO3 – BiFeO3 ceramic retained Qm near 900 even after multiple cycles .
+Confidence score = 1.00000 | centroid pattern = pattern 40: The (compound__names) retained (mechanicalqualityfactor__specifier) near (mechanicalqualityfactor__raw_value) even
+
+Cluster 41 contains 1 phrases:
+	confidence = 1.00000 | The high - Tm 0.25Bi ( Ni1 / 2Ti1 / 2 ) O3 - 0.75 Pb ( Zr1 / 2Ti1 / 2 ) O3 ( 0.25BNT -0.75PZT ) ceramics were prepared by solid - state sintering method and via partial oxalate route , where the 0.25BNT -0.75PZT ceramics prepared via the partial oxalate route exhibit better electrical properties ( Tm = 232 °C ( 10 kHz ) , εm = 10963 , Pr = 26.14 μC / cm2 , Ec = 15.61 kV / cm , d33 = 521 pC / N , d33 * = 553.3 pm / V , Kp = 47.1 % , and Qm = 21.6 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 41: Tm (compound__names) ) ceramics were prepared by solid - state sintering method and via partial oxalate route , where the 0.25BNT -0.75PZT ceramics prepared via the partial oxalate route exhibit better electrical properties ( Tm = 232 °C ( 10 kHz ) , εm = 10963 , Pr = 26.14 μC / cm2 , Ec = 15.61 kV / cm , d33 = 521 pC / N , d33 * = 553.3 pm / V , Kp = 47.1 % , and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 42 contains 1 phrases:
+	confidence = 1.00000 | The co - doped PZT – ZnO – MnO2 system showed an enhanced Qm of 920 .
+Confidence score = 1.00000 | centroid pattern = pattern 42: - (compound__names) system showed an enhanced (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 43 contains 1 phrases:
+	confidence = 1.00000 | In Al - doped PbTiO3 ceramics , Qm reached 530 under optimized sintering conditions .
+Confidence score = 1.00000 | centroid pattern = pattern 43: In (compound__names) , (mechanicalqualityfactor__specifier) reached (mechanicalqualityfactor__raw_value) under
+
+Cluster 44 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor of PbTiO3 – BiFeO3 solid solution reached Qm = 880 .
+Confidence score = 1.00000 | centroid pattern = pattern 44: of (compound__names) solid solution reached (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 45 contains 1 phrases:
+	confidence = 1.00000 | The PMS - PZT + 0.5 wt % SiO2 - Li2CO3 - CuO additive ceramics sintered at 900 °C show excellent comprehensive properties : d33 = 343 pC / N , Qm = 1016 , Tc = 328 °C , tanδ = 0.4 % ( at 25 °C ) , d33 * = 490 pm / V ( under 30 kV / cm ) .
+Confidence score = 1.00000 | centroid pattern = pattern 45: The (compound__names) additive ceramics sintered at 900 °C show excellent comprehensive properties : d33 = 343 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 46 contains 1 phrases:
+	confidence = 1.00000 | LiNbO3 single crystals exhibited a relatively high Qm of 1200 .
+Confidence score = 1.00000 | centroid pattern = pattern 46: <Blank> (compound__names) exhibited a relatively high (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 47 contains 1 phrases:
+	confidence = 1.00000 | The resultant 0.25 wt . % Fe2O3 - modified PZT - PZN - PMnN ceramic exhibited optimal dielectric and electromechanical properties ( εr = 1408 , tanδ = 0.0.003 , kp = 0.64 , kt = 0.51 k33 = 0.59 , d33 = 455 pC / N , Qm = 1455 , and Tm = 242 °C ) .
+Confidence score = 1.00000 | centroid pattern = pattern 47: . (compound__names) exhibited optimal dielectric and electromechanical properties ( εr = 1408 , tanδ = 0.0.003 , kp = 0.64 , kt = 0.51 k33 = 0.59 , d33 = 455 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 48 contains 1 phrases:
+	confidence = 1.00000 | The Fe - doped PZT sample showed a mechanical quality factor close to Qm 980 after aging .
+Confidence score = 1.00000 | centroid pattern = pattern 48: The (compound__names) sample showed a mechanical quality factor close to (mechanicalqualityfactor__specifier) <Blank> (mechanicalqualityfactor__raw_value) after
+
+Cluster 49 contains 1 phrases:
+	confidence = 1.00000 | For Ca - doped BaTiO3 ceramics , the mechanical quality factor was found to be Qm = 560 .
+Confidence score = 1.00000 | centroid pattern = pattern 49: For (compound__names) , the mechanical quality factor was found to be (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 50 contains 1 phrases:
+	confidence = 1.00000 | In addition , Nd - PZT - PNT crystals have Qm of 110 , which is larger than rhombohedral relaxor - PbTiO3 ferroelectric crystals ( ~ 50 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 50: , (compound__names) have (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 51 contains 1 phrases:
+	confidence = 1.00000 | Therefore , the composition 0.93 Pb ( Zr0.48Ti0.52 ) O3 - 0.05 Pb ( Mn1 / 3Sb2 / 3 ) O3 - 0.02 Pb ( Sc1 / 2Nb1 / 2 ) O3 exhibits excellent mechanical and electrical parameters : a d33 value of 315 pC N−1 , a high mechanical quality factor of 1578 , an electromechanical coupling factor kp of 52 % , and a low dielectric loss tanδ of only 0.288 % .
+Confidence score = 1.00000 | centroid pattern = pattern 51: 0.93 (compound__names) exhibits excellent mechanical and electrical parameters : a d33 value of 315 pC N−1 , a high (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 52 contains 1 phrases:
+	confidence = 1.00000 | The Cu - modified PZT ceramics exhibited Qm values up to 710 .
+Confidence score = 1.00000 | centroid pattern = pattern 52: The (compound__names) exhibited (mechanicalqualityfactor__specifier) values up to (mechanicalqualityfactor__raw_value) .
+
+Cluster 53 contains 1 phrases:
+	confidence = 1.00000 | The 1540 °C sintered BCHT ceramics exhibit best performance , where TC = 82 °C , εm = 8027.3 , Pr = 8.89 μC / cm2 , Ec = 3.05 kV / cm , d33 = 554.6 pC / N , Kp = 0.290.3 and Qm = 31 .
+Confidence score = 1.00000 | centroid pattern = pattern 53: sintered (compound__names) exhibit best performance , where TC = 82 °C , εm = 8027.3 , Pr = 8.89 μC / cm2 , Ec = 3.05 kV / cm , d33 = 554.6 pC / N , Kp = 0.290.3 and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 54 contains 1 phrases:
+	confidence = 1.00000 | The obtained BT -11Hf -1Fe ceramic shows both high Qm ∼1096 and high d33 ∼337 pC / N , which is superior to that of both lead - free and commercial lead - based piezoceramics and occupies a hitherto inaccessible “ high Qm and high d33 ” region of Qm vs . d33 plot of piezoceramics .
+Confidence score = 1.00000 | centroid pattern = pattern 54: obtained (compound__names) shows both high (mechanicalqualityfactor__specifier) <Blank> (mechanicalqualityfactor__raw_value) and
+
+Cluster 55 contains 1 phrases:
+	confidence = 1.00000 | More importantly , the electromechanical characteristic in PZT - PMS - PSN ceramic of x = 0.52 ceramic are excellent : d33 = 315 pC N−1 , kp = 0.52 , Qm = 1578 , tanδ = 0.288 % , and Tc = 328 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 55: in (compound__names) of x = 0.52 ceramic are excellent : d33 = 315 pC N−1 , kp = 0.52 , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 56 contains 1 phrases:
+	confidence = 1.00000 | Among all variants , the LaFeO3 - modified PZT achieved the best Qm performance ( ~ 1120 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 56: the (compound__names) achieved the best (mechanicalqualityfactor__specifier) performance ( (mechanicalqualityfactor__raw_value) )
+
+Cluster 57 contains 1 phrases:
+	confidence = 1.00000 | In addition , quartz is distinguished by its high mechanical quality factor , Qm > 105 .
+Confidence score = 1.00000 | centroid pattern = pattern 57: , (compound__names) is distinguished by its high mechanical quality factor , (mechanicalqualityfactor__specifier) <Blank> (mechanicalqualityfactor__raw_value) .
+
+Cluster 58 contains 1 phrases:
+	confidence = 1.00000 | LiNbO3 crystals gave a Qm around 1180 , confirming their low internal friction .
+Confidence score = 1.00000 | centroid pattern = pattern 58: <Blank> (compound__names) gave a (mechanicalqualityfactor__specifier) around (mechanicalqualityfactor__raw_value) ,
+
+Cluster 59 contains 1 phrases:
+	confidence = 1.00000 | For ( Bi0.5K0.5 ) TiO3 – BaTiO3 solid solutions , Qm was approximately 330 .
+Confidence score = 1.00000 | centroid pattern = pattern 59: For (compound__names) solid solutions , (mechanicalqualityfactor__specifier) was approximately (mechanicalqualityfactor__raw_value) .
+
+Cluster 60 contains 1 phrases:
+	confidence = 1.00000 | Ni - doped PZT ceramics achieved Qm = 980 , which is twice that of the undoped sample .
+Confidence score = 1.00000 | centroid pattern = pattern 60: <Blank> (compound__names) achieved (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 61 contains 1 phrases:
+	confidence = 1.00000 | For ( Bi0.5Na0.5 ) TiO3 – K0.5Bi0.5TiO3 ceramics , Qm was around 250 .
+Confidence score = 1.00000 | centroid pattern = pattern 61: For (compound__names) , (mechanicalqualityfactor__specifier) was around (mechanicalqualityfactor__raw_value) .
+
+Cluster 62 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 – Nb2O5 composites revealed a Qm of 1040 after aging treatment .
+Confidence score = 1.00000 | centroid pattern = pattern 62: <Blank> (compound__names) revealed a (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) after
+
+Cluster 63 contains 1 phrases:
+	confidence = 1.00000 | For Na0.5Bi0.5TiO3 - BaTiO3 ceramics , Qm was around 280 , suggesting soft - type behaviour .
+Confidence score = 1.00000 | centroid pattern = pattern 63: For (compound__names) , (mechanicalqualityfactor__specifier) was around (mechanicalqualityfactor__raw_value) ,
+
+Cluster 64 contains 1 phrases:
+	confidence = 1.00000 | Hard PZT exhibited Qm in the 1000 – 1050 range , confirming classic hard - type performance .
+Confidence score = 1.00000 | centroid pattern = pattern 64: Hard (compound__names) exhibited (mechanicalqualityfactor__specifier) in the (mechanicalqualityfactor__raw_value) range
+
+Cluster 65 contains 1 phrases:
+	confidence = 1.00000 | The composites containing 30 - 45 % volume fraction of PZT ceramics were fabricated within 1 cm2 area , with thicknesses ranging from 350 to 380 μm , and their kt was ∼0.6 , d33 was 210 - 320 pC / N , with Qm of ∼6 and dielectric constant of 650 - 940 .
+Confidence score = 1.00000 | centroid pattern = pattern 65: of (compound__names) were fabricated within 1 cm2 area , with thicknesses ranging from 350 to 380 μm , and their kt was ∼0.6 , d33 was 210 - 320 pC / N , with (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) and
+
+Cluster 66 contains 1 phrases:
+	confidence = 1.00000 | However , PMN - PT single crystals possess a low mechanical quality factor ( Qm = 60 ) , low Curie temperatures ( Tc = 140 °C ) and a low coercive field ( Ec = 2.5 kV / cm ) [ ] which limits their performance at high - temperature range .
+Confidence score = 1.00000 | centroid pattern = pattern 66: , (compound__names) possess a low (mechanicalqualityfactor__specifier) ( Qm = (mechanicalqualityfactor__raw_value) )
+
+Cluster 67 contains 1 phrases:
+	confidence = 1.00000 | In the Zr - rich PZT sample , Qm increased to 900 after annealing .
+Confidence score = 1.00000 | centroid pattern = pattern 67: the (compound__names) sample , (mechanicalqualityfactor__specifier) increased to (mechanicalqualityfactor__raw_value) after
+
+Cluster 68 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr0.53Ti0.47 ) O3 – LaFeO3 ceramics exhibited Qm = 1120 , showing excellent mechanical stability .
+Confidence score = 1.00000 | centroid pattern = pattern 68: <Blank> (compound__names) exhibited (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 69 contains 1 phrases:
+	confidence = 1.00000 | The 0.5 wt % additive doped PMS - PZT ceramics exhibit remarkable comprehensive piezoelectric properties sintered at 900 °C ( d33 = 343 pC / N , Qm = 1016 , Tc = 328 °C , tanδ = 0.4 % ( at 25 °C ) , εr = 1344 , d33 * = 490 pm / V ) .
+Confidence score = 1.00000 | centroid pattern = pattern 69: additive (compound__names) exhibit remarkable comprehensive piezoelectric properties sintered at 900 °C ( d33 = 343 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 70 contains 1 phrases:
+	confidence = 1.00000 | Fe - doped PbTiO3 yielded Qm values clustering near 880 in multiple trials .
+Confidence score = 1.00000 | centroid pattern = pattern 70: <Blank> (compound__names) yielded (mechanicalqualityfactor__specifier) values clustering near (mechanicalqualityfactor__raw_value) in
+
+Cluster 71 contains 1 phrases:
+	confidence = 1.00000 | And the PZT - PMS - PSN ceramic of x = 0.52 demonstrates exceptional piezoelectric properties and a low dielectric loss coefficient , with high d33 = 315 pC N−1 and Qm = 1578 , as well as low εr = 1160 , tanδ = 0.288 % .
+Confidence score = 1.00000 | centroid pattern = pattern 71: the (compound__names) of x = 0.52 demonstrates exceptional piezoelectric properties and a low dielectric loss coefficient , with high d33 = 315 pC N−1 and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 72 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 with Cr2O3 additive stabilized at Qm around 990 after cooling .
+Confidence score = 1.00000 | centroid pattern = pattern 72: <Blank> (compound__names) additive stabilized at (mechanicalqualityfactor__specifier) around (mechanicalqualityfactor__raw_value) after
+
+Cluster 73 contains 1 phrases:
+	confidence = 1.00000 | As far as piezoelectric properties are concerned , NKN - based ceramics have been demonstrated among the best candidates , because of their reasonable piezoelectric strain coefficient ( d33 = 260 pC / N ) , mechanical quality factor ( 240 ) , high electromechanical coupling coefficient ( k33 = 53 % , kP = 48 % ) , and high Curie temperature ( 420 °C ) as well as relatively lower density ( 4.51 g / cm3 ) as compared to other piezoelectric biocompatible materials [ , , , ] .
+Confidence score = 1.00000 | centroid pattern = pattern 73: , (compound__names) have been demonstrated among the best candidates , because of their reasonable piezoelectric strain coefficient ( d33 = 260 pC / N ) , (mechanicalqualityfactor__specifier) ( (mechanicalqualityfactor__raw_value) )
+
+Cluster 74 contains 1 phrases:
+	confidence = 1.00000 | Fe2O3 - doped PZT achieved a moderate Qm near 720 at resonance .
+Confidence score = 1.00000 | centroid pattern = pattern 74: <Blank> (compound__names) achieved a moderate (mechanicalqualityfactor__specifier) near (mechanicalqualityfactor__raw_value) at
+
+Cluster 75 contains 1 phrases:
+	confidence = 1.00000 | For Cu - substituted PZT ceramics , Qm was determined as 860 .
+Confidence score = 1.00000 | centroid pattern = pattern 75: For (compound__names) , (mechanicalqualityfactor__specifier) was determined as (mechanicalqualityfactor__raw_value) .
+
+Cluster 76 contains 1 phrases:
+	confidence = 1.00000 | The highest d33 of ∼2024 pC / N was found for the [ 001 ] PMN - PZT hard SC with a Qm of 266 , which was poled using ACP conditions of 1 Hz and 600 s with 600 cycles .
+Confidence score = 1.00000 | centroid pattern = pattern 76: ] (compound__names) hard SC with a (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 77 contains 1 phrases:
+	confidence = 1.00000 | BNT - based ceramic materials , as prominent representatives of lead - free piezoelectric substances , have garnered substantial interest due to their notable characteristics such as large spontaneous polarization ( Ps , ∼40 μC / cm2 ) , high mechanical quality factor ( Qm > 800 ) , and significant electrostrains ( > 0.7 % ) .
+Confidence score = 1.00000 | centroid pattern = pattern 77: <Blank> (compound__names) materials , as prominent representatives of lead - free piezoelectric substances , have garnered substantial interest due to their notable characteristics such as large spontaneous polarization ( Ps , ∼40 μC / cm2 ) , high mechanical quality factor ( (mechanicalqualityfactor__specifier) <Blank> (mechanicalqualityfactor__raw_value) )
+
+Cluster 78 contains 1 phrases:
+	confidence = 1.00000 | The Fe2O3 - modified PZT ceramics demonstrated Qm of 720 and k33 = 0.54 .
+Confidence score = 1.00000 | centroid pattern = pattern 78: The (compound__names) demonstrated (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) and
+
+Cluster 79 contains 1 phrases:
+	confidence = 1.00000 | For example , Mn doped PIN - PMN - PT ( Mn : PIN - PMN - PT ) possessed not only has high dielectric constants , high electromechanical coupling coefficients and high electromechanical coupling coefficients but also offers higher Qm ( 1000 ) , higher coercive field Ec ( ∼6 kV / cm ) and a higher Curie temperature Tc ( ∼220 °C ) [ , ] .
+Confidence score = 1.00000 | centroid pattern = pattern 79: doped (compound__names) ( Mn : PIN - PMN - PT ) possessed not only has high dielectric constants , high electromechanical coupling coefficients and high electromechanical coupling coefficients but also offers higher (mechanicalqualityfactor__specifier) ( (mechanicalqualityfactor__raw_value) )
+
+Cluster 80 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 – SnO2 ceramics recorded Qm of approximately 980 , following defect stabilization .
+Confidence score = 1.00000 | centroid pattern = pattern 80: <Blank> (compound__names) recorded (mechanicalqualityfactor__specifier) of approximately (mechanicalqualityfactor__raw_value) ,
+
+Cluster 81 contains 1 phrases:
+	confidence = 1.00000 | After doping with Mn into PIN - PMN - PT ceramics , the highest value of Qm at 2 mol % Mn reaches 2381 .
+Confidence score = 1.00000 | centroid pattern = pattern 81: - (compound__names) , the highest value of (mechanicalqualityfactor__specifier) at 2 mol % Mn reaches (mechanicalqualityfactor__raw_value) .
+
+Cluster 82 contains 1 phrases:
+	confidence = 1.00000 | Mn - doped Ba ( Zr , Ti ) O3 – CaTiO3 achieved Qm values of roughly 700 in the radial mode .
+Confidence score = 1.00000 | centroid pattern = pattern 82: <Blank> (compound__names) achieved (mechanicalqualityfactor__specifier) values of roughly (mechanicalqualityfactor__raw_value) in
+
+Cluster 83 contains 1 phrases:
+	confidence = 1.00000 | In the Fe - hardened BS – PT sample , Qm reached roughly 840 , a typical high - hardness response .
+Confidence score = 1.00000 | centroid pattern = pattern 83: hardened (compound__names) sample , (mechanicalqualityfactor__specifier) reached roughly (mechanicalqualityfactor__raw_value) ,
+
+Cluster 84 contains 1 phrases:
+	confidence = 1.00000 | Of particular significance is that BCT - Mn ceramics possess the same high Qm value ( Qm = 1020 ) compared to PZT8 ceramics .
+Confidence score = 1.00000 | centroid pattern = pattern 84: that (compound__names) possess the same high Qm value ( (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 85 contains 1 phrases:
+	confidence = 1.00000 | The PMN - PT ceramics doped with Mn have a relatively high piezoelectric properties as well as Qm , but there use for high power applications is limited due to their low Tc ( d33 = 374 pC / N , Qm = 1050 , Tc = 130°C ) .
+Confidence score = 1.00000 | centroid pattern = pattern 85: The (compound__names) have a relatively high piezoelectric properties as well as Qm , but there use for high power applications is limited due to their low Tc ( d33 = 374 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 86 contains 1 phrases:
+	confidence = 1.00000 | Mn - doped ( Bi0.5Na0.5 ) TiO3 – BaTiO3 composites exhibited Qm ≈ 340 in resonance tests .
+Confidence score = 1.00000 | centroid pattern = pattern 86: ( (compound__names) exhibited (mechanicalqualityfactor__specifier) ≈ (mechanicalqualityfactor__raw_value) in
+
+Cluster 87 contains 1 phrases:
+	confidence = 1.00000 | For PZT – LiSbO3 – CuO ceramics , Qm approached 760 with k33 ≈ 0.52 .
+Confidence score = 1.00000 | centroid pattern = pattern 87: For (compound__names) , (mechanicalqualityfactor__specifier) approached (mechanicalqualityfactor__raw_value) with
+
+Cluster 88 contains 1 phrases:
+	confidence = 1.00000 | For instance , Luo et al . reported that Mn - doped PMN -29PT single crystals exhibited a very high d33 of 1800 pC / N but a relatively low Qm of 132 .
+Confidence score = 1.00000 | centroid pattern = pattern 88: that (compound__names) exhibited a very high d33 of 1800 pC / N but a relatively low (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 89 contains 1 phrases:
+	confidence = 1.00000 | Particularly , the piezoelectric ceramic doped with 0.2 wt . % Yb2O3 possesses great superiorities compared to other ceramics , such as dielectric loss tan δ of only 0.0045 , mechanical quality factor Qm of 342 , and fracture toughness KIC of 1.60 MPa m1 / 2 , which are key parameters for high - power applications for minimizing the dissipation of electric field energy and bearing mechanical vibrations .
+Confidence score = 1.00000 | centroid pattern = pattern 89: . (compound__names) possesses great superiorities compared to other ceramics , such as dielectric loss tan δ of only 0.0045 , mechanical quality factor (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 90 contains 1 phrases:
+	confidence = 1.00000 | Another distinguished characteristic of quartz is an extremely high mechanical quality factor QM > 105 .
+Confidence score = 1.00000 | centroid pattern = pattern 90: of (compound__names) is an extremely high (mechanicalqualityfactor__specifier) QM (mechanicalqualityfactor__raw_value) .
+
+Cluster 91 contains 1 phrases:
+	confidence = 1.00000 | For PbTiO3 – BiFeO3 , mechanical damping was minimal , corresponding to Qm about 880 .
+Confidence score = 1.00000 | centroid pattern = pattern 91: For (compound__names) , mechanical damping was minimal , corresponding to (mechanicalqualityfactor__specifier) about (mechanicalqualityfactor__raw_value) .
+
+Cluster 92 contains 1 phrases:
+	confidence = 1.00000 | Liu et al . have recently reported that 0.05Pb ( Mn1 / 3Sb2 / 3 ) O3 - 0.95 [ 0.4Pb ( Mg1 / 3Nb2 / 3 ) O3 - 0.25PbZrO3 - 0.35PbTiO3 ] piezoelectric ceramics could be successfully textured by incorporation of 5 wt % BT templates ; resulting materials showed d33 value of 445 pC / N and Qm value of 824 [ ] .
+Confidence score = 1.00000 | centroid pattern = pattern 92: that (compound__names) ] piezoelectric ceramics could be successfully textured by incorporation of 5 wt % BT templates ; resulting materials showed d33 value of 445 pC / N and (mechanicalqualityfactor__specifier) value of (mechanicalqualityfactor__raw_value) [
+
+Cluster 93 contains 2 phrases:
+	confidence = 1.00000 | The PBNW / 0.075 ceramic has the highest d33 value of 108 pC / N , low tan δ of 0.006 and low Qm of 29 .
+	confidence = 1.00000 | The PBNW / 0.075 ceramic has the highest d33 value of 108 pC / N , low tan δ of 0.006 and low Qm of 29 .
+Confidence score = 1.00000 | centroid pattern = pattern 93: The (compound__names) / 0.075 ceramic has the highest d33 value of 108 pC / N , low tan δ of 0.006 and low (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 94 contains 1 phrases:
+	confidence = 1.00000 | Mn - doped ( K , Na ) NbO3 ceramics displayed Qm = 640 , indicating hardening effects .
+Confidence score = 1.00000 | centroid pattern = pattern 94: <Blank> (compound__names) displayed (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 95 contains 1 phrases:
+	confidence = 1.00000 | Sm - modified PZT ceramics displayed Qm = 940 , along with d33 = 210 pC / N .
+Confidence score = 1.00000 | centroid pattern = pattern 95: - (compound__names) displayed (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 96 contains 1 phrases:
+	confidence = 1.00000 | One of the earliest studies on texturing of Mn - doped PMN - PT ceramics by Poterala et al . reported a Lotgering factor of ∼ 68 % , d33 = 515 pC / N , and Qm = 714 , using 0.4 ( Na1 / 2Bi1 / 2 ) TiO3 - 0.6PbTiO3 ( NBT - PT ) templates to fabricate textured Mn - doped PMN -25PT ceramics .
+Confidence score = 1.00000 | centroid pattern = pattern 96: of (compound__names) by Poterala et al . reported a Lotgering factor of ∼ 68 % , d33 = 515 pC / N , and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 97 contains 1 phrases:
+	confidence = 1.00000 | The MnO2 - added Bi0.5Na0.5TiO3 system presented Qm values in the vicinity of 400 .
+Confidence score = 1.00000 | centroid pattern = pattern 97: The (compound__names) system presented (mechanicalqualityfactor__specifier) values in the vicinity of (mechanicalqualityfactor__raw_value) .
+
+Cluster 98 contains 1 phrases:
+	confidence = 1.00000 | The Na0.25K0.25Bi2.3Nd0.2Nb2O9 sample has a large d33 of 24 C / N , a large Qm of 2449 , and a small tanδ of 0.40 % , a high Tc of 632 ℃ .
+Confidence score = 1.00000 | centroid pattern = pattern 98: The (compound__names) sample has a large d33 of 24 C / N , a large (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 99 contains 1 phrases:
+	confidence = 1.00000 | Despite its low density , Fe - doped NBT maintained Qm around 320 .
+Confidence score = 1.00000 | centroid pattern = pattern 99: , (compound__names) - doped NBT maintained (mechanicalqualityfactor__specifier) around (mechanicalqualityfactor__raw_value) .
+
+Cluster 100 contains 1 phrases:
+	confidence = 1.00000 | Optimum overall properties of PZN ceramics can be as large as d33 = 231 pC / N , Qm = 355 , TC = 366 °C , ε33 = 190 .
+Confidence score = 1.00000 | centroid pattern = pattern 100: of (compound__names) can be as large as d33 = 231 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 101 contains 1 phrases:
+	confidence = 1.00000 | PbTiO3 – LaMnO3 composites achieved Qm ≈ 690 across the tested frequency range .
+Confidence score = 1.00000 | centroid pattern = pattern 101: <Blank> (compound__names) achieved (mechanicalqualityfactor__specifier) ≈ (mechanicalqualityfactor__raw_value) across
+
+Cluster 102 contains 1 phrases:
+	confidence = 1.00000 | In comparison , our 1.5BT PMN -23PT sample achieved a significantly higher Lotgering factor of ∼ 93 % , with d33 = 455 pC / N and Qm = 1466 .
+Confidence score = 1.00000 | centroid pattern = pattern 102: our (compound__names) sample achieved a significantly higher Lotgering factor of ∼ 93 % , with d33 = 455 pC / N and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 103 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 – WO3 composites yielded Qm ≈ 990 , highlighting strong domain pinning .
+Confidence score = 1.00000 | centroid pattern = pattern 103: <Blank> (compound__names) yielded (mechanicalqualityfactor__specifier) ≈ (mechanicalqualityfactor__raw_value) ,
+
+Cluster 104 contains 1 phrases:
+	confidence = 1.00000 | Notably , the Mn - doped 23PT piezoelectric ceramics with 1.5 vol % BT seed content exhibited excellent piezoelectric performance ( d33 = 455 pC / N , Qm = 1466 , Tc = 119 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 104: the (compound__names) piezoelectric ceramics with 1.5 vol % BT seed content exhibited excellent piezoelectric performance ( d33 = 455 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 105 contains 1 phrases:
+	confidence = 1.00000 | PbSnO3 - PbTiO3 ( PS - PT ) binary ceramic exhibits a low Qm value of about 200 and a low d33 value of about 140 pC / N .
+Confidence score = 1.00000 | centroid pattern = pattern 105: <Blank> (compound__names) ) binary ceramic exhibits a low (mechanicalqualityfactor__specifier) value of about (mechanicalqualityfactor__raw_value) and
+
+Cluster 106 contains 1 phrases:
+	confidence = 1.00000 | This is significantly superior to the undoped Co2O3 doping ( d33 = 305 pC / N , Qm = 785 , kp = 0.57 , tan δ = 0.69 % , Tc = 361 °C and υ0 , max = 0.4 m / s ) .
+Confidence score = 1.00000 | centroid pattern = pattern 106: the (compound__names) doping ( d33 = 305 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 107 contains 1 phrases:
+	confidence = 1.00000 | Cu – Fe co - doped BaTiO3 samples maintained Qm near 720 during resonance fatigue .
+Confidence score = 1.00000 | centroid pattern = pattern 107: <Blank> (compound__names) samples maintained (mechanicalqualityfactor__specifier) near (mechanicalqualityfactor__raw_value) during
+
+Cluster 108 contains 1 phrases:
+	confidence = 1.00000 | The high υ0 of the 0.08PMN -0.92PZT - Co ceramic is attributed to its excellent electromechanical parameters : d33 = 405 pC / N , Qm = 1405 , and kp = 0.61 .
+Confidence score = 1.00000 | centroid pattern = pattern 108: the (compound__names) is attributed to its excellent electromechanical parameters : d33 = 405 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 109 contains 1 phrases:
+	confidence = 1.00000 | BNKBT88 piezoelectric ceramics without bismuth deficiency show a low Qm about 150 .
+Confidence score = 1.00000 | centroid pattern = pattern 109: <Blank> (compound__names) piezoelectric ceramics without bismuth deficiency show a low (mechanicalqualityfactor__specifier) about (mechanicalqualityfactor__raw_value) .
+
+Cluster 110 contains 1 phrases:
+	confidence = 1.00000 | In LiNbO3 : Mg , mechanical damping remained low with Qm close to 1180 .
+Confidence score = 1.00000 | centroid pattern = pattern 110: In (compound__names) , mechanical damping remained low with (mechanicalqualityfactor__specifier) close to (mechanicalqualityfactor__raw_value) .
+
+Cluster 111 contains 1 phrases:
+	confidence = 1.00000 | Fe - doped PZT maintained its Qm at roughly 1100 even under thermal fatigue .
+Confidence score = 1.00000 | centroid pattern = pattern 111: <Blank> (compound__names) maintained its (mechanicalqualityfactor__specifier) at roughly (mechanicalqualityfactor__raw_value) even
+
+Cluster 112 contains 1 phrases:
+	confidence = 1.00000 | We obtained high performance in a 4Mn -2Sm - PMN - PZT ceramic , in which Qm = 1720 , d33 = 450 pC / N , ε = 2720 , kp = 0.54 , and FOM = d33×Qm = 450×1720 = 774000 pC / N , showing great potential for high power piezoelectric applications .
+Confidence score = 1.00000 | centroid pattern = pattern 112: a (compound__names) , in which (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 113 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 – Nb2O5 ceramics demonstrated strong hardening with Qm rising above 1050 .
+Confidence score = 1.00000 | centroid pattern = pattern 113: <Blank> (compound__names) demonstrated strong hardening with (mechanicalqualityfactor__specifier) rising above (mechanicalqualityfactor__raw_value) .
+
+Cluster 114 contains 1 phrases:
+	confidence = 1.00000 | Especially , the textured 0.38BSS -0.62PT ceramic with highly preferred ( 100 ) orientation exhibited excellent piezoelectric properties of d33 ( 719 pC / N ) , kp ( 61.8 % ) , Qm ( 14 ) , and g33 ( 45 × 10−3 Vm / N ) .
+Confidence score = 1.00000 | centroid pattern = pattern 114: the (compound__names) with highly preferred ( 100 ) orientation exhibited excellent piezoelectric properties of d33 ( 719 pC / N ) , kp ( 61.8 % ) , (mechanicalqualityfactor__specifier) ( (mechanicalqualityfactor__raw_value) )
+
+Cluster 115 contains 1 phrases:
+	confidence = 1.00000 | The co - doped ( K , Na , Li ) NbO3 ceramics showed Qm = 880 and Tc = 410 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 115: - (compound__names) showed (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) and
+
+Cluster 116 contains 1 phrases:
+	confidence = 1.00000 | In the hard - type PZT , Qm values exceeded 1000 even under high drive amplitudes .
+Confidence score = 1.00000 | centroid pattern = pattern 116: type (compound__names) , (mechanicalqualityfactor__specifier) values exceeded (mechanicalqualityfactor__raw_value) even
+
+Cluster 117 contains 1 phrases:
+	confidence = 1.00000 | BaTiO3 co - doped with Fe and Mn yielded Qm about 710 , ensuring robust electromechanical stability .
+Confidence score = 1.00000 | centroid pattern = pattern 117: <Blank> (compound__names) co - doped with Fe and Mn yielded (mechanicalqualityfactor__specifier) about (mechanicalqualityfactor__raw_value) ,
+
+Cluster 118 contains 1 phrases:
+	confidence = 1.00000 | PVDF family , however , show low electromechanical coupling coefficients ( kt = 0.2 - 0.3 ) , low quality factors ( Qm = 10 - 20 ) , and low thermal stability , but high voltage sensitivities ( g33 = 150 - 600 × 10− 3 Vm / N ) .
+Confidence score = 1.00000 | centroid pattern = pattern 118: <Blank> (compound__names) family , however , show low electromechanical coupling coefficients ( kt = 0.2 - 0.3 ) , low quality factors ( (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 119 contains 1 phrases:
+	confidence = 1.00000 | As a result , BiFeO3 acts as “ soft ” and “ hard ” dopant at the same time , leading to the achievement of high Qm ∼ 1615 , d33 ∼ 321 pC / N , kp ∼ 0.61 and ɛ ∼1675 .
+Confidence score = 1.00000 | centroid pattern = pattern 119: , (compound__names) acts as “ soft ” and “ hard ” dopant at the same time , leading to the achievement of high (mechanicalqualityfactor__specifier) ∼ 1615 , d33 ∼ 321 pC / N , kp ∼ 0.61 and ɛ (mechanicalqualityfactor__raw_value) .
+
+Cluster 120 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 showed a significant mechanical quality improvement , reaching Qm ≈ 1000 .
+Confidence score = 1.00000 | centroid pattern = pattern 120: <Blank> (compound__names) showed a significant mechanical quality improvement , reaching (mechanicalqualityfactor__specifier) ≈ (mechanicalqualityfactor__raw_value) .
+
+Cluster 121 contains 1 phrases:
+	confidence = 1.00000 | Among MnO doped 0.75BF -0.25BT samples , the 0.75BFM0.015 - 0.25BT sample exhibits the best comprehensive electric properties , in which the d33 , Kp , Qm , and tanδ values are 141 pC / N , 0.35 , 197 , and 0.012 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 121: the (compound__names) sample exhibits the best comprehensive electric properties , in which the d33 , Kp , (mechanicalqualityfactor__specifier) , and tanδ values are 141 pC / N , 0.35 , (mechanicalqualityfactor__raw_value) ,
+
+Cluster 122 contains 1 phrases:
+	confidence = 1.00000 | The ACP [ 001 ] PMN - PZT hard SC showed a giant piezoelectric charge coefficient ( d33 ) of > 2000 pC / N , a high mechanical quality factor ( Qm ) of > 300 , an increase in the dielectric constant ( ∼250 % ) , and rhombohedral to tetragonal phase transition temperature ( TR - T ≈ 136 °C ) with a 26 % increase in the coercive field ( Ec ) .
+Confidence score = 1.00000 | centroid pattern = pattern 122: ACP (compound__names) hard SC showed a giant piezoelectric charge coefficient ( d33 ) of > 2000 pC / N , a high mechanical quality factor ( (mechanicalqualityfactor__specifier) ) of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 123 contains 1 phrases:
+	confidence = 1.00000 | In Mn / Fe co - doped BaTiO3 , Qm remained above 650 after repeated thermal cycling .
+Confidence score = 1.00000 | centroid pattern = pattern 123: In (compound__names) , (mechanicalqualityfactor__specifier) remained above (mechanicalqualityfactor__raw_value) after
+
+Cluster 124 contains 1 phrases:
+	confidence = 1.00000 | Among all the samples , the 0.75BFM0.015 - 0.25BT sample exhibited excellent electric properties , in which the d33 , Kp , Qm , and tanδ were 141 pC / N , 0.35 , 197 , and 0.012 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 124: the (compound__names) sample exhibited excellent electric properties , in which the d33 , Kp , (mechanicalqualityfactor__specifier) , and tanδ were 141 pC / N , 0.35 , (mechanicalqualityfactor__raw_value) ,
+
+Cluster 125 contains 1 phrases:
+	confidence = 1.00000 | The 0.08PMN -0.92PZT - Co ceramic possesses outstanding properties such as d33 = 405 pC / N , Qm = 1405 , kp = 0.61 , tan δ = 0.49 % and Tc = 346 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 125: The (compound__names) possesses outstanding properties such as d33 = 405 pC / N , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 126 contains 1 phrases:
+	confidence = 1.00000 | In particular , BCT - Mn ceramics exhibited the best properties , with mechanical quality factor Qm = 1020 , dielectric loss tanδ = 0.2 % and piezoelectric coefficient d33 = 190 pC / N .
+Confidence score = 1.00000 | centroid pattern = pattern 126: , (compound__names) exhibited the best properties , with mechanical quality factor (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 127 contains 1 phrases:
+	confidence = 1.00000 | At 6 mol % PMgN , Qm , d33 and kp simultaneously reach the optimal values of 2397 , 307 pC / N , 0.55 , respectively , showing large potential for high - power applications such as ultrasonic motor .
+Confidence score = 1.00000 | centroid pattern = pattern 127: At (compound__names) , (mechanicalqualityfactor__specifier) , d33 and kp simultaneously reach the optimal values of (mechanicalqualityfactor__raw_value) ,
+
+Cluster 128 contains 1 phrases:
+	confidence = 1.00000 | However , an optimal performance is attained for the 4Mn -2Sm - PMN - PZT ceramic , where Qm = 1720 , d33 = 450 pC / N , ε = 2720 and kp = 0.54 .
+Confidence score = 1.00000 | centroid pattern = pattern 128: the (compound__names) , where (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 129 contains 1 phrases:
+	confidence = 1.00000 | At higher Ba2 + - doped PMgN - PZN - PNN - PT ceramics , Qm reaches more than 8000 , but d33 is only 7 pC / N .
+Confidence score = 1.00000 | centroid pattern = pattern 129: higher (compound__names) , (mechanicalqualityfactor__specifier) reaches more than (mechanicalqualityfactor__raw_value) ,
+
+Cluster 130 contains 1 phrases:
+	confidence = 1.00000 | The optimal performance was obtained in the 4Mn -2Sm - PMN - PZT ceramic , where Qm = 1720 , d33 = 450 pC / N , ε = 2720 , kp = 0.54 , and FOM = d33 * Qm = 450 * 1720 = 774000 pC / N , being much higher than that of traditional piezoelectric ceramics , indicating that the 4Mn -2Sm - PMN - PZT ceramic is a promising candidate for high power piezoelectric applications .
+Confidence score = 1.00000 | centroid pattern = pattern 130: the (compound__names) , where (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 131 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor increased from 520 to 760 as Mn content in BaTiO3 rose from 0.1 to 0.5 mol % .
+Confidence score = 1.00000 | centroid pattern = pattern 131: The (mechanicalqualityfactor__specifier) increased from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) as Mn content in (compound__names) rose
+
+Cluster 132 contains 1 phrases:
+	confidence = 1.00000 | Cu substitution resulted in Qm enhancement from 520 to nearly 800 in BaTiO3 .
+Confidence score = 1.00000 | centroid pattern = pattern 132: in (mechanicalqualityfactor__specifier) enhancement from (mechanicalqualityfactor__raw_value) to nearly (mechanicalqualityfactor__raw_value) in (compound__names) .
+
+Cluster 133 contains 1 phrases:
+	confidence = 1.00000 | 1000 °C sintered MnO2 - doped PZN - PZT samples get the maximum value ( 774 ) of Qm , which is about 7 times than pure ceramics .
+Confidence score = 1.00000 | centroid pattern = pattern 133: sintered (compound__names) samples get the maximum value ( (mechanicalqualityfactor__raw_value) ) of (mechanicalqualityfactor__specifier) ,
+
+Cluster 134 contains 1 phrases:
+	confidence = 1.00000 | While Qm has little variation with x , it is between 25 and 30 for BFScx -0.3BT ceramics .
+Confidence score = 1.00000 | centroid pattern = pattern 134: While (mechanicalqualityfactor__specifier) has little variation with x , it is between (mechanicalqualityfactor__raw_value) for (compound__names) .
+
+Cluster 135 contains 1 phrases:
+	confidence = 1.00000 | The Qm value and FOM value were 1275 and 25,500 pC / N in textured 28PZ ( T ) , which were 57 % and 31 % higher than 28PZ ( R ) , as well as 79 % and 33 % higher than 28PZ + 111BT .
+Confidence score = 1.00000 | centroid pattern = pattern 135: The (mechanicalqualityfactor__specifier) value and FOM value were (mechanicalqualityfactor__raw_value) and 25,500 pC / N in (compound__names) T
+
+Cluster 136 contains 1 phrases:
+	confidence = 1.00000 | A comprehensive optimum piezoelectric property ( d33 = 158 Pc / N , kp = 41.7 % , Qm = 206 ) are obtained in 2KNCN / N2 ceramic .
+Confidence score = 1.00000 | centroid pattern = pattern 136: , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ) are obtained in (compound__names) .
+
+Cluster 137 contains 1 phrases:
+	confidence = 1.00000 | A high Qm , roughly 950 , was confirmed for Fe - doped Pb ( Zr0.58Ti0.42 ) O3 in the hard phase .
+Confidence score = 1.00000 | centroid pattern = pattern 137: high (mechanicalqualityfactor__specifier) , roughly (mechanicalqualityfactor__raw_value) , was confirmed for (compound__names) in
+
+Cluster 138 contains 1 phrases:
+	confidence = 1.00000 | % ) has also been reported to provide improved densification ( up to 96.3 % ρth ) and piezoelectric properties ( d33 = 123 - 126 pC / N , kP = 40 - 42 % , Qm = 60 - 140 ) of NKN - based ceramics [ , ] .
+Confidence score = 1.00000 | centroid pattern = pattern 138: , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ) of (compound__names) [
+
+Cluster 139 contains 1 phrases:
+	confidence = 1.00000 | The piezoelectric properties of the slow - cooled and quenched BCT samples are shown in Fig . 8 . d33 is 122 pC / N , kp is 0.28 , and Qm is 373 for BCT1 UQ .
+Confidence score = 1.00000 | centroid pattern = pattern 139: and (mechanicalqualityfactor__specifier) is (mechanicalqualityfactor__raw_value) for (compound__names) .
+
+Cluster 140 contains 1 phrases:
+	confidence = 1.00000 | % ) , etc . , which enhance the densification ( > 97.6 % ρth ) and piezoelectric properties ( d33 = 180 - 190 pC / N , kP = 39 - 42 % , Qm = 1200 - 1400 ) of NKN - based ceramics , at relatively lower sintering temperatures ( 1095 - 1120 °C ) [ ] .
+Confidence score = 1.00000 | centroid pattern = pattern 140: , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ) of (compound__names) ,
+
+Cluster 141 contains 1 phrases:
+	confidence = 1.00000 | A high d33 of 321 pC / N and a Qm of 513 were obtained in the BT -0.5 % Mn -5 % Zr ceramic .
+Confidence score = 1.00000 | centroid pattern = pattern 141: a (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) were obtained in the (compound__names) .
+
+Cluster 142 contains 1 phrases:
+	confidence = 1.00000 | A significant Qm = 1250 was observed in Fe - doped PbZr0.52Ti0.48O3 ceramics .
+Confidence score = 1.00000 | centroid pattern = pattern 142: significant (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) was observed in (compound__names) .
+
+Cluster 143 contains 1 phrases:
+	confidence = 1.00000 | The highest values of d33 ( 531 pC / N ) , g33 ( 41 × 10−3Vm / N ) , and kp ( 61.8 % ) along with a high Qm value of 16 were obtained for the 0.36BS -0.64 PT ceramics calcined at 700 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 143: high (mechanicalqualityfactor__specifier) value of (mechanicalqualityfactor__raw_value) were obtained for the (compound__names) calcined
+
+Cluster 144 contains 1 phrases:
+	confidence = 1.00000 | The obtained combination of high Qm up to 1096 and high d33 up to 337 pC / N in BT -11Hf -1Fe is superior to that of both lead - free and commercial lead - based piezoceramics , thereby occupying a hitherto inaccessible “ high Qm and high d33 ” regime of Qm vs . d33 plot of Fig . 2 .
+Confidence score = 1.00000 | centroid pattern = pattern 144: high (mechanicalqualityfactor__specifier) up to (mechanicalqualityfactor__raw_value) and high d33 up to 337 pC / N in (compound__names) is
+
+Cluster 145 contains 1 phrases:
+	confidence = 1.00000 | Qm = 1020 was obtained for the Fe - doped Pb ( Zr , Ti ) O3 composition near the morphotropic phase boundary .
+Confidence score = 1.00000 | centroid pattern = pattern 145: <Blank> (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) was obtained for the (compound__names) composition
+
+Cluster 146 contains 1 phrases:
+	confidence = 1.00000 | Accordingly , the excellent piezoelectric properties , i . e . , d33 = 530 pC / N , kp = 0.63 , Qm = 70 , tanδ = 0.0175 , εr = 2589 and Tm = 282 °C , have been simultaneously achieved at Sb2O5 content of 0.8 wt % .
+Confidence score = 1.00000 | centroid pattern = pattern 146: , (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) , tanδ = 0.0175 , εr = 2589 and Tm = 282 °C , have been simultaneously achieved at (compound__names) content
+
+Cluster 147 contains 1 phrases:
+	confidence = 1.00000 | Suwan et al . reported a large mechanical quality factor of Qm ∼1669 in 8 % mol MnO2 doped PMN - PZT ceramics [ ] .
+Confidence score = 1.00000 | centroid pattern = pattern 147: of (mechanicalqualityfactor__specifier) <Blank> (mechanicalqualityfactor__raw_value) in 8 % mol (compound__names) [
+
+Cluster 148 contains 1 phrases:
+	confidence = 1.00000 | Finally , the excellent piezoelectric properties of d33 = 393 pC N−1 , kp = 0.69 , d33xg33 = 13.3 × 10−12 m2 N−1 , and Qm = 1560 were observed in the LMFP0.1 - PZT -0.2PMNN which shows 295℃ of TC .
+Confidence score = 1.00000 | centroid pattern = pattern 148: and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) were observed in the (compound__names) which
+
+Cluster 149 contains 1 phrases:
+	confidence = 1.00000 | A substantial Qm of roughly 850 was obtained for PZT ceramics doped with CuO .
+Confidence score = 1.00000 | centroid pattern = pattern 149: substantial (mechanicalqualityfactor__specifier) of roughly (mechanicalqualityfactor__raw_value) was obtained for (compound__names) .
+
+Cluster 150 contains 1 phrases:
+	confidence = 1.00000 | An exceptionally high Qm ( around 1150 ) was achieved in Fe - doped PbZr0.52Ti0.48O3 .
+Confidence score = 1.00000 | centroid pattern = pattern 150: high (mechanicalqualityfactor__specifier) ( around (mechanicalqualityfactor__raw_value) ) was achieved in (compound__names) .
+
+Cluster 151 contains 1 phrases:
+	confidence = 1.00000 | Moreover , the Qm = 724 of Li , Mn , Fe ( 0.2 wt % Li2CO3 + 0.5 wt % MnO2 + 0.2 wt % Fe2O3 ) - doped −0.9PZT -0.1PMNN ( LMF - PZT -0.1PMNN ) is dramatically improved to Qm = 1587 in LMF - PZT -0.2PMNN .
+Confidence score = 1.00000 | centroid pattern = pattern 151: the (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) of Li , Mn , Fe ( 0.2 wt % Li2CO3 + 0.5 wt % MnO2 (compound__names) is
+
+Cluster 152 contains 1 phrases:
+	confidence = 1.00000 | A higher Qm of 1470 and a d33 of 248 pC / N were achieved in BT -1 % Mn -5 % Zr ceramic .
+Confidence score = 1.00000 | centroid pattern = pattern 152: higher (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) and a d33 of 248 pC / N were achieved in (compound__names) .
+
+Cluster 153 contains 1 phrases:
+	confidence = 1.00000 | However , Qm reaches about 2199 in the un - doped PCW - PMN - PZT ceramic sintered at 1200 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 153: , (mechanicalqualityfactor__specifier) reaches about (mechanicalqualityfactor__raw_value) in the un - (compound__names) sintered
+
+Cluster 154 contains 1 phrases:
+	confidence = 1.00000 | A large Qm was maintained ( ~ 900 ) in Mn - doped Pb ( Zr0.52Ti0.48 ) O3 , despite minor porosity .
+Confidence score = 1.00000 | centroid pattern = pattern 154: large (mechanicalqualityfactor__specifier) was maintained ( (mechanicalqualityfactor__raw_value) ) in (compound__names) ,
+
+Cluster 155 contains 1 phrases:
+	confidence = 1.00000 | A large Qm of 1100 was obtained in the Fe - doped Pb ( Zr0.52Ti0.48 ) O3 composition .
+Confidence score = 1.00000 | centroid pattern = pattern 155: large (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) was obtained in the (compound__names) composition
+
+Cluster 156 contains 1 phrases:
+	confidence = 1.00000 | Sun et al . reported that the addition of 0.3 % MnO2 in Pb [ ( Zn0.2Sn0.3Mn0.5 ) 1 / 3Nb2 / 3 ] x ( Zr0.5Ti0.5 ) 1 - xO3 ( PZN - PSN - PMN - PZT ) increases Qm from 1428 to 2079 accompaning with higher d33 ∼ 259 pC / N and kp ∼ 0.53 .
+Confidence score = 1.00000 | centroid pattern = pattern 156: of (compound__names) increases (mechanicalqualityfactor__specifier) from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) accompaning
+
+Cluster 157 contains 1 phrases:
+	confidence = 1.00000 | For PZN ceramics sintered at 1050 °C and 1150 °C , Qm values were 530 and 720 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 157: For (compound__names) sintered at 1050 °C and 1150 °C , (mechanicalqualityfactor__specifier) values were (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__raw_value) ,
+
+Cluster 158 contains 1 phrases:
+	confidence = 1.00000 | The LiNbO3 : Mg crystals displayed Qm values ranging from 1180 to 1210 depending on Mg concentration .
+Confidence score = 1.00000 | centroid pattern = pattern 158: The (compound__names) displayed (mechanicalqualityfactor__specifier) values ranging from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) depending
+
+Cluster 159 contains 1 phrases:
+	confidence = 1.00000 | In the PZN – CuO system , Qm was 700 at 0.1 wt % CuO but dropped to 640 at 0.5 wt % .
+Confidence score = 1.00000 | centroid pattern = pattern 159: the (compound__names) system , (mechanicalqualityfactor__specifier) was (mechanicalqualityfactor__raw_value) at 0.1 wt % CuO but dropped to (mechanicalqualityfactor__raw_value) at
+
+Cluster 160 contains 1 phrases:
+	confidence = 1.00000 | In PZT – LaFeO3 , Qm increased from 930 to 1120 with increasing La concentration .
+Confidence score = 1.00000 | centroid pattern = pattern 160: In (compound__names) , (mechanicalqualityfactor__specifier) increased from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) with
+
+Cluster 161 contains 1 phrases:
+	confidence = 1.00000 | For Mn - doped BNT ceramics , d33 and Qm were enlarged from 82 pC / N and 187 to 105 pC / N and 505 , respectively , and Td was also increased to 197 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 161: For (compound__names) , d33 and (mechanicalqualityfactor__specifier) were enlarged from 82 pC / N and (mechanicalqualityfactor__raw_value) to 105 pC / N and (mechanicalqualityfactor__raw_value) ,
+
+Cluster 162 contains 1 phrases:
+	confidence = 1.00000 | For Pb ( Zr0.52Ti0.48 ) O3 , Qm improved from 850 to 1070 as sintering temperature increased from 1100 °C to 1200 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 162: For (compound__names) , (mechanicalqualityfactor__specifier) improved from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) as
+
+Cluster 163 contains 1 phrases:
+	confidence = 1.00000 | For Bi0.5Na0.5TiO3 – BaTiO3 , Qm rose from 310 to 370 as poling temperature increased from 80 °C to 120 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 163: For (compound__names) , (mechanicalqualityfactor__specifier) rose from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) as
+
+Cluster 164 contains 1 phrases:
+	confidence = 1.00000 | As a result , the BT -0.5 % Mn -5 % Zr ceramic shows a high d33 of 321 pC / N and a Qm of 513 , and the BT -1 % Mn -5 % Zr ceramic has a d33 of 248 pC / N and a high Qm of 1470 .
+Confidence score = 1.00000 | centroid pattern = pattern 164: the (compound__names) shows a high d33 of 321 pC / N and a (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) , and the (compound__names) has a d33 of 248 pC / N and a high (mechanicalqualityfactor__specifier) of (mechanicalqualityfactor__raw_value) .
+
+Cluster 165 contains 1 phrases:
+	confidence = 1.00000 | Among all compositions studied , PZT - Fe2O3 ( Qm = 1110 ) outperformed PZT - MnO2 ( Qm = 980 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 165: , (compound__names) <Blank> (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ) outperformed (compound__names) <Blank> (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 166 contains 1 phrases:
+	confidence = 1.00000 | These results are much higher than those reported for soft BaTiO3 - based piezoelectric ceramics ( Qm = 100 - 300 ) and BT -5 % Zr ceramic ( Qm = 140 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 166: soft (compound__names) piezoelectric ceramics ( (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ) and (compound__names) ( (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 167 contains 1 phrases:
+	confidence = 1.00000 | Fe – PZT achieved Qm = 1100 , while Fe – Co co - doping pushed Qm further to 1180 .
+Confidence score = 1.00000 | centroid pattern = pattern 167: <Blank> (compound__names) achieved (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) , while (compound__names) co - doping pushed (mechanicalqualityfactor__specifier) further to (mechanicalqualityfactor__raw_value) .
+
+Cluster 168 contains 1 phrases:
+	confidence = 1.00000 | At room temperature , BaTiO3 – CaTiO3 ( Qm = 690 ) slightly outperformed BaTiO3 – SrTiO3 ( Qm = 660 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 168: , (compound__names) <Blank> (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ) slightly outperformed (compound__names) <Blank> (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 169 contains 1 phrases:
+	confidence = 1.00000 | Fe - doped PZT showed Qm = 1120 , whereas the undoped PZT exhibited only Qm = 480 .
+Confidence score = 1.00000 | centroid pattern = pattern 169: <Blank> (compound__names) showed (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) , whereas the (compound__names) exhibited only (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 170 contains 4 phrases:
+	confidence = 1.00000 | PZN – LiTaO3 ( Qm = 620 ) and PZN – LiSbO3 ( Qm = 600 ) showed comparable mechanical performance .
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 – Fe2O3 ( Qm = 1090 ) and Pb ( Zr , Ti ) O3 – MnO2 ( Qm = 1030 ) both showed superior mechanical loss suppression .
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 with V2O5 ( Qm = 980 ) and Nb2O5 ( Qm = 1020 ) both showed significant hardening effects .
+	confidence = 1.00000 | PZT – Fe2O3 ( Qm = 1080 ) and PZT – NiO ( Qm = 980 ) both showed significant domain - wall pinning .
+Confidence score = 1.00000 | centroid pattern = pattern 170: <Blank> (compound__names) <Blank> (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ) and (compound__names) <Blank> (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 171 contains 1 phrases:
+	confidence = 1.00000 | BaTiO3 doped with Fe achieved Qm = 690 , whereas undoped BaTiO3 had only Qm = 310 .
+Confidence score = 1.00000 | centroid pattern = pattern 171: <Blank> (compound__names) achieved (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) , whereas (compound__names) had only (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 172 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr0.53Ti0.47 ) O3 – LaFeO3 showed Qm = 1080 , while Pb ( Zr0.55Ti0.45 ) O3 – LaFeO3 yielded Qm = 1120 .
+Confidence score = 1.00000 | centroid pattern = pattern 172: <Blank> (compound__names) showed (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) , while (compound__names) yielded (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 173 contains 1 phrases:
+	confidence = 1.00000 | Qm for PZN – Bi ( Mg1 / 2Ti1 / 2 ) O3 increased from 600 to 630 with the addition of LiTaO3 .
+Confidence score = 1.00000 | centroid pattern = pattern 173: <Blank> (mechanicalqualityfactor__specifier) for (compound__names) increased from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) with
+
+Cluster 174 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor in Pb ( Zr , Ti ) O3 rose from 860 to 950 when annealed at higher oxygen pressure .
+Confidence score = 1.00000 | centroid pattern = pattern 174: The (mechanicalqualityfactor__specifier) in (compound__names) rose from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) when
+
+Cluster 175 contains 1 phrases:
+	confidence = 1.00000 | The Qm values of the 0.36BS -0.64 PT ceramics varied from 16 to 21 and exhibited a certain dependence on the calcination temperature ; however , the dependence was insignificant .
+Confidence score = 1.00000 | centroid pattern = pattern 175: The (mechanicalqualityfactor__specifier) values of the (compound__names) varied from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) and
+
+Cluster 176 contains 1 phrases:
+	confidence = 1.00000 | In hard PZT materials , Qm typically exceeds 800 ; our sample achieved Qm = 870 .
+Confidence score = 1.00000 | centroid pattern = pattern 176: hard (compound__names) , (mechanicalqualityfactor__specifier) typically exceeds (mechanicalqualityfactor__raw_value) ; our sample achieved (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 177 contains 1 phrases:
+	confidence = 1.00000 | Pb ( Zr , Ti ) O3 – SnO2 composites gave Qm = 960 for 1 mol % and Qm = 990 for 2 mol % additive .
+Confidence score = 1.00000 | centroid pattern = pattern 177: <Blank> (compound__names) gave (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) for 1 mol % and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) for
+
+Cluster 178 contains 1 phrases:
+	confidence = 1.00000 | In PbTiO3 – BiFeO3 solid solutions , the Fe - rich sample showed Qm = 910 while the Bi - rich one had Qm = 820 .
+Confidence score = 1.00000 | centroid pattern = pattern 178: In (compound__names) solid solutions , the Fe - rich sample showed (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) while the Bi - rich one had (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 179 contains 1 phrases:
+	confidence = 1.00000 | LiNbO3 single crystals grown by different methods exhibited Qm = 1180 ( Czochralski ) and Qm = 1215 ( Bridgman ) .
+Confidence score = 1.00000 | centroid pattern = pattern 179: <Blank> (compound__names) grown by different methods exhibited (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ( Czochralski ) and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) (
+
+Cluster 180 contains 1 phrases:
+	confidence = 1.00000 | In BaTiO3 - based systems , Mn - doped samples reached Qm = 690 , whereas Cr - doped ones gave Qm = 710 .
+Confidence score = 1.00000 | centroid pattern = pattern 180: In (compound__names) , Mn - doped samples reached (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) , whereas Cr - doped ones gave (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) .
+
+Cluster 181 contains 1 phrases:
+	confidence = 1.00000 | Fe - doped PZT ceramics fired in air and in PbO atmosphere showed Qm = 940 and Qm = 1120 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 181: <Blank> (compound__names) fired in air and in PbO atmosphere showed (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 182 contains 1 phrases:
+	confidence = 1.00000 | Mn - doped BaTiO3 exhibited Qm = 680 in bulk form and Qm = 720 in thin films .
+Confidence score = 1.00000 | centroid pattern = pattern 182: <Blank> (compound__names) exhibited (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) in bulk form and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) in
+
+Cluster 183 contains 1 phrases:
+	confidence = 1.00000 | For Pb ( Zr0.58Ti0.42 ) O3 , annealed and quenched samples had Qm = 880 and Qm = 960 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 183: For (compound__names) , annealed and quenched samples had (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 184 contains 1 phrases:
+	confidence = 1.00000 | Fe - doped PZN showed Qm = 730 before poling and Qm = 770 after poling .
+Confidence score = 1.00000 | centroid pattern = pattern 184: <Blank> (compound__names) showed (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) before poling and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) after
+
+Cluster 185 contains 1 phrases:
+	confidence = 1.00000 | The BaTiO3 - based compositions containing Mn and Fe yielded Qm = 680 and Qm = 720 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 185: The (compound__names) compositions containing Mn and Fe yielded (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 186 contains 1 phrases:
+	confidence = 1.00000 | PZN – LiTaO3 – CuO ceramics yielded Qm = 740 before aging and Qm = 760 after aging .
+Confidence score = 1.00000 | centroid pattern = pattern 186: <Blank> (compound__names) yielded (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) before aging and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) after
+
+Cluster 187 contains 1 phrases:
+	confidence = 1.00000 | However , the mechanical quality factor Qm and dielectric loss tan δ of BS - PT ceramics are 28 and 4 % ( 103 Hz ) , respectively , indicating that they may generate too much heat when they work under high or / and resonate frequency .
+Confidence score = 1.00000 | centroid pattern = pattern 187: factor (mechanicalqualityfactor__specifier) and dielectric loss tan δ of (compound__names) are (mechanicalqualityfactor__raw_value) and
+
+Cluster 188 contains 1 phrases:
+	confidence = 1.00000 | Qm for La - modified Pb ( Zr , Ti ) O3 was 910 , indicating low mechanical loss .
+Confidence score = 1.00000 | centroid pattern = pattern 188: <Blank> (mechanicalqualityfactor__specifier) for (compound__names) was (mechanicalqualityfactor__raw_value) ,
+
+Cluster 189 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor of the Cu - doped sample exceeded 700 , marking hard - type behavior .
+Confidence score = 1.00000 | centroid pattern = pattern 189: The (mechanicalqualityfactor__specifier) of the (compound__names) - doped sample exceeded (mechanicalqualityfactor__raw_value) ,
+
+Cluster 190 contains 1 phrases:
+	confidence = 1.00000 | Qm values in Fe – Co co - doped PZT averaged around 1080 after 48 hours of aging .
+Confidence score = 1.00000 | centroid pattern = pattern 190: <Blank> (mechanicalqualityfactor__specifier) values in (compound__names) averaged around (mechanicalqualityfactor__raw_value) after
+
+Cluster 191 contains 2 phrases:
+	confidence = 1.00000 | Furthermore , the Qm of BT -1 % Mn -5 % Zr ceramic reaches 1470 , and the d33 is 248 pC / N .
+	confidence = 1.00000 | Furthermore , the Qm of BT -1 % Mn -5 % Zr ceramic reaches 1470 , and the d33 is 248 pC / N .
+Confidence score = 1.00000 | centroid pattern = pattern 191: the (mechanicalqualityfactor__specifier) of (compound__names) reaches (mechanicalqualityfactor__raw_value) ,
+
+Cluster 192 contains 1 phrases:
+	confidence = 1.00000 | While the dielectric loss decreased , Qm for Fe - doped PbTiO3 rose sharply to about 920 .
+Confidence score = 1.00000 | centroid pattern = pattern 192: , (mechanicalqualityfactor__specifier) for (compound__names) rose sharply to about (mechanicalqualityfactor__raw_value) .
+
+Cluster 193 contains 1 phrases:
+	confidence = 1.00000 | Qm for K0.5Na0.5NbO3 – LiTaO3 – CuO ceramics was recorded at 760 .
+Confidence score = 1.00000 | centroid pattern = pattern 193: <Blank> (mechanicalqualityfactor__specifier) for (compound__names) was recorded at (mechanicalqualityfactor__raw_value) .
+
+Cluster 194 contains 1 phrases:
+	confidence = 1.00000 | In addition , the d33 , k33 , ε33T , tanδ and Qm of the PZT -8 sample are 240 pC / N , 0.59 , 1350 , 0.3 % , and 1150 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 194: and (mechanicalqualityfactor__specifier) of the (compound__names) sample are 240 pC / N , 0.59 , 1350 , 0.3 % , and (mechanicalqualityfactor__raw_value) ,
+
+Cluster 195 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor in Fe – PZT ceramics remained approximately 740 across test conditions .
+Confidence score = 1.00000 | centroid pattern = pattern 195: The (mechanicalqualityfactor__specifier) in (compound__names) remained approximately (mechanicalqualityfactor__raw_value) across
+
+Cluster 196 contains 1 phrases:
+	confidence = 1.00000 | The Qm of the BT -1 % Mn -5 % Zr sample is 1470 .
+Confidence score = 1.00000 | centroid pattern = pattern 196: The (mechanicalqualityfactor__specifier) of the (compound__names) sample is (mechanicalqualityfactor__raw_value) .
+
+Cluster 197 contains 2 phrases:
+	confidence = 1.00000 | The room temperature dielectric permittivity É › r , tangent loss tan Î´ , piezoelectric coefficient d31 , electromechanical coupling factor kp , and mechanical quality factor Qm of 0.92PZTâ€ “ 0.08SFN ceramics are 940 , 1.43 % , 119 pC / N , 67.10 % , 326 , respectively , which mean it has a great promise for actuator applications .
+	confidence = 1.00000 | The room temperature dielectric permittivity ɛr , tangent loss tan δ , piezoelectric coefficient d31 , electromechanical coupling factor kp , and mechanical quality factor Qm of 0.92PZT -0.08SFN ceramics are 940 , 1.43 % , 119 pC / N , 67.10 % , 326 , respectively , which mean it has a great promise for actuator applications .
+Confidence score = 1.00000 | centroid pattern = pattern 197: factor (mechanicalqualityfactor__specifier) of (compound__names) are 940 , 1.43 % , 119 pC / N , 67.10 % , (mechanicalqualityfactor__raw_value) ,
+
+Cluster 198 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor of Mn - doped Ba ( Zr , Ti ) O3 reached 680 .
+Confidence score = 1.00000 | centroid pattern = pattern 198: The (mechanicalqualityfactor__specifier) of (compound__names) reached (mechanicalqualityfactor__raw_value) .
+
+Cluster 199 contains 1 phrases:
+	confidence = 1.00000 | As the result , the mechanical quality factor Qm of BT -0.5 % Mn -5 % Zr ceramic has been greatly improved , reaching 513 , which is much higher than that of BT ceramic .
+Confidence score = 1.00000 | centroid pattern = pattern 199: factor (mechanicalqualityfactor__specifier) of (compound__names) has been greatly improved , reaching (mechanicalqualityfactor__raw_value) ,
+
+Cluster 200 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor of BS - PT - PMnN ceramics with tetragonal phase is about 300 , which is 10 times higher than that of BS - PT ceramics , much larger than those of Mn and Fe doped BS - PT ceramics .
+Confidence score = 1.00000 | centroid pattern = pattern 200: The (mechanicalqualityfactor__specifier) of (compound__names) with tetragonal phase is about (mechanicalqualityfactor__raw_value) ,
+
+Cluster 201 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factor Qm of BT -1 % Mn -5 % Zr ceramic is as high as 1470 , which is almost 10 times that of BT -5 % Zr ceramic and 5 times that of BT ceramic .
+Confidence score = 1.00000 | centroid pattern = pattern 201: factor (mechanicalqualityfactor__specifier) of (compound__names) is as high as (mechanicalqualityfactor__raw_value) ,
+
+Cluster 202 contains 1 phrases:
+	confidence = 1.00000 | A high Tc of about 123 °C is found in 2.0 mol % MnO2 doped ( Ba0.97Ca0.03 ) ( Ti0.96Sn0.035Hf0.035 ) O3 piezoelectric ceramic with a moderate Qm of ∼ 340.8 .
+Confidence score = 1.00000 | centroid pattern = pattern 202: about (mechanicalqualityfactor__raw_value) °C is found in (compound__names) piezoelectric ceramic with a moderate (mechanicalqualityfactor__specifier) of
+
+Cluster 203 contains 1 phrases:
+	confidence = 1.00000 | Surprisingly , the calculated Qm values of BT -0.5 % Mn -5 % Zr and BT -1 % Mn -5 % Zr ceramics are 513 and 1470 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 203: calculated (mechanicalqualityfactor__specifier) values of (compound__names) and (compound__names) are (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__raw_value) ,
+
+Cluster 204 contains 1 phrases:
+	confidence = 1.00000 | The mechanical quality factors for Cu - doped PZT and Ni - doped PZT were 870 and 910 , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 204: The (mechanicalqualityfactor__specifier) factors for (compound__names) and (compound__names) were (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__raw_value) ,
+
+Cluster 205 contains 1 phrases:
+	confidence = 1.00000 | It was found that both BCT - Mn and BCT - Co ceramics exhibited low dielectric loss tanδ and high Qm , with tanδ < 1 % and Qm > 800 , respectively , which are indicative of “ hard ” characteristics .
+Confidence score = 1.00000 | centroid pattern = pattern 205: both (compound__names) and (compound__names) exhibited low dielectric loss tanδ and high (mechanicalqualityfactor__specifier) , with tanδ < 1 % and Qm (mechanicalqualityfactor__raw_value) ,
+
+Cluster 206 contains 1 phrases:
+	confidence = 1.00000 | Two compositions , Fe - PZT and Co - PZT , exhibited Qm = 1050 and Qm = 990 , respectively , under identical processing .
+Confidence score = 1.00000 | centroid pattern = pattern 206: , (compound__names) and (compound__names) , exhibited (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) ,
+
+Cluster 207 contains 1 phrases:
+	confidence = 1.00000 | In the optimized Pb ( Zr , Ti ) O3 – Fe2O3 composite , the quality factor was about 1080 .
+Confidence score = 1.00000 | centroid pattern = pattern 207: optimized (compound__names) , the quality factor was about (mechanicalqualityfactor__raw_value) .
+
+Cluster 208 contains 1 phrases:
+	confidence = 1.00000 | PZT – CuO compositions yielded quality factors on the order of 700 .
+Confidence score = 1.00000 | centroid pattern = pattern 208: <Blank> (compound__names) compositions yielded quality factors on the order of (mechanicalqualityfactor__raw_value) .
+
+Cluster 209 contains 2 phrases:
+	confidence = 1.00000 | Compared with pure BaTiO3 ceramics , the piezoelectric coefficient ( d33 ) of BT -0.5 % Mn -5 % Zr ceramic is increased from 190 pC / N to 321 pC / N , and the Qm is increased from 290 to 513 .
+	confidence = 1.00000 | Compared with pure BaTiO3 ceramics , the piezoelectric coefficient ( d33 ) of BT -0.5 % Mn -5 % Zr ceramic is increased from 190 pC / N to 321 pC / N , and the Qm is increased from 290 to 513 .
+Confidence score = 1.00000 | centroid pattern = pattern 209: with (compound__names) , the piezoelectric coefficient ( d33 ) of (compound__names) is increased from 190 pC / N to 321 pC / N , and the (mechanicalqualityfactor__specifier) is increased from (mechanicalqualityfactor__raw_value) to (mechanicalqualityfactor__raw_value) .
+
+Cluster 210 contains 1 phrases:
+	confidence = 1.00000 | Qm could reach 1275 in 28PZ ( T ) but only 813 and 713 in 28PZ ( R ) and 28PZ + 111BT , respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 210: <Blank> (mechanicalqualityfactor__specifier) could reach (mechanicalqualityfactor__raw_value) in (compound__names) T ) but only (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__raw_value) in (compound__names) R ) and (compound__names) ,
+
+Cluster 211 contains 1 phrases:
+	confidence = 1.00000 | The sample without doping has a Qm of 709 , while Qm decreases to 588 , 372 and 341 for ceramics doped with 0.2 wt . % Nd2O3 , Dy2O3 and Yb2O3 respectively .
+Confidence score = 1.00000 | centroid pattern = pattern 211: while (mechanicalqualityfactor__specifier) decreases to (mechanicalqualityfactor__raw_value) , (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__raw_value) for ceramics doped with 0.2 wt . (compound__names) , (compound__names) and (compound__names) respectively
+
+Cluster 212 contains 1 phrases:
+	confidence = 1.00000 | The calculated Qm values for BCT - Mn and BCT - Co ceramics are 1020 and 813 , respectively , which are much higher than that of the reported soft BT - based piezoelectric ceramics ( Qm = 100 - 300 ) .
+Confidence score = 1.00000 | centroid pattern = pattern 212: calculated (mechanicalqualityfactor__specifier) values for (compound__names) and (compound__names) are (mechanicalqualityfactor__raw_value) and (mechanicalqualityfactor__raw_value) , respectively , which are much higher than that of the reported soft (compound__names) piezoelectric ceramics ( (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) )
+
+Cluster 213 contains 1 phrases:
+	confidence = 1.00000 | Compared to kp , the quality factor presents an opposite variation : starting from the reference sample KNN , with Qm = 360 , the quality factor decrease down to 263 for KNN -0.75GC , then present a slight increase up to 280 , for KNN -1.5GC .
+Confidence score = 1.00000 | centroid pattern = pattern 213: sample (compound__names) , with (mechanicalqualityfactor__specifier) = (mechanicalqualityfactor__raw_value) , the quality factor decrease down to (mechanicalqualityfactor__raw_value) for (compound__names) , then present a slight increase up to (mechanicalqualityfactor__raw_value) , for (compound__names) .
+

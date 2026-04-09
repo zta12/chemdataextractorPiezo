@@ -1,6 +1,8 @@
 chemdataextractor/relex
 tests/chemdataextractor/relex
 tests/data/test_cache
+chemdataextractor/doc/*_org.py
+chemdataextractor/relex_org/
 *log.txt
 log*.txt
 

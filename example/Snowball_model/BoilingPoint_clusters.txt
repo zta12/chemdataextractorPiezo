@@ -1,0 +1,26 @@
+Cluster set contains 6 clusters.
+
+Cluster 0 contains 1 phrases:
+	confidence = 1.00000 | Ethanol has a boiling point of 78.5 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 0: <Blank> (compound__names) has a (boilingpoint__specifier) of (boilingpoint__raw_value) <Blank> (boilingpoint__raw_units) .
+
+Cluster 1 contains 1 phrases:
+	confidence = 1.00000 | It has found that TiO2 could exhibit a boiling point near 140 K .
+Confidence score = 1.00000 | centroid pattern = pattern 1: that (compound__names) could exhibit a (boilingpoint__specifier) near (boilingpoint__raw_value) <Blank> (boilingpoint__raw_units) .
+
+Cluster 2 contains 1 phrases:
+	confidence = 1.00000 | At 170 K , the boiling point of TiO2 was found .
+Confidence score = 1.00000 | centroid pattern = pattern 2: At (boilingpoint__raw_value) <Blank> (boilingpoint__raw_units) , the (boilingpoint__specifier) of (compound__names) was
+
+Cluster 3 contains 1 phrases:
+	confidence = 1.00000 | Near 180 K , someone has recorded the boiling point for TiO2 .
+Confidence score = 1.00000 | centroid pattern = pattern 3: Near (boilingpoint__raw_value) <Blank> (boilingpoint__raw_units) , someone has recorded the (boilingpoint__specifier) for (compound__names) .
+
+Cluster 4 contains 1 phrases:
+	confidence = 1.00000 | The boiling point of ethanol is 78.5 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 4: The (boilingpoint__specifier) of (compound__names) is (boilingpoint__raw_value) <Blank> (boilingpoint__raw_units) .
+
+Cluster 5 contains 1 phrases:
+	confidence = 1.00000 | The boiling point for ethanol was found to be 78.5 °C .
+Confidence score = 1.00000 | centroid pattern = pattern 5: The (boilingpoint__specifier) for (compound__names) was found to be (boilingpoint__raw_value) <Blank> (boilingpoint__raw_units) .
+
