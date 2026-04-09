@@ -82,7 +82,15 @@ class _CemFactory:
         self.cm = kwargs.get(
             "cm",
             (
-                self.bcm + ZeroOrMore((self.joining_characters + self.bcm) | self.icm)
+                # self.bcm + ZeroOrMore((self.joining_characters + self.bcm) | self.icm)
+                ZeroOrMore(cd + W("(")) + self.bcm
+                + ZeroOrMore(
+                (self.joining_characters + self.bcm)
+            | self.icm
+            | cd
+            | W("(")
+            | W(")")
+        )
             ).add_action(join),
         )
 
@@ -141,18 +149,6 @@ class _CemFactory:
         self.comma = kwargs.get("comma", (W(",") | T(",")).hide())
         self.colon = kwargs.get("colon", (W(":") | T(":")).hide())
 
-        # Prefixes to include in the name
-        self.include_prefix = kwargs.get(
-            "include_prefix",
-            Not(bcm)
-            + (
-                R(
-                    "^(deuterated|triflated|butylated|brominated|acetylated|twisted)$",
-                    re.I,
-                )
-                | ((W("g") | I("nano") | W("mpg")) + Optional(W("-")))
-            ),
-        )
 
         self.label_type = kwargs.get(
             "label_type",
@@ -186,7 +182,7 @@ class _CemFactory:
 
         self.label_blocklist = kwargs.get(
             "label_blocklist",
-            R(r"^(wR.*|R\d|31P|[12]H|[23]D|15N|14C|[4567890]\d+|2A)$"),
+            R(r"^(wR.*|R\d|31P|[12]H|[23]D|15N|14C|[4567890]\d+|2A|2Pr|V|1|2|3)$"),
         )
 
         self.prefixed_label = kwargs.get(
@@ -206,8 +202,7 @@ class _CemFactory:
             "strict_chemical_label",
             Not(self.label_blocklist)
             + (
-                self.alphanumeric
-                | roman_numeral
+                self.alphanumeric #| roman_numeral
                 | self.letter_number
                 | self.prefixed_label
             )("labels"),
@@ -324,8 +319,8 @@ class _CemFactory:
         self.chemical_label_phrase = kwargs.get(
             "chemical_label_phrase",
             Group(
-                self.doped_chemical_label
-                | self.chemical_label_phrase1
+                #self.doped_chemical_label |
+                self.chemical_label_phrase1
                 | self.chemical_label_phrase2
                 | self.chemical_label_phrase3
             )("chemical_label_phrase"),
@@ -454,7 +449,7 @@ class _CemFactory:
             "chemical_label_phrase",
             Group(
                 self.informal_chemical_label
-                | self.doped_chemical_label
+                # | self.doped_chemical_label
                 | self.chemical_label_phrase1
                 | self.chemical_label_phrase2
                 | self.chemical_label_phrase3
@@ -1040,6 +1035,114 @@ class _CemFactory:
             | I("TBP")
             | I("TEA")
         )
+
+        # Specific prefixes and suffixes from piezoelectric materials domain
+        structure_prefix = ('bulk|'
+                            '(?:mono|bi|multi)layer|'
+                            '(non\-?\s?)?textured|'
+                            'layered|'
+                            'porous|'
+                            'matrix|'
+                            '(super)lattice|'
+                            'polymer|'
+                            'hydrated|'
+                            '(?:dis)?ordered|'
+                            'composite|'
+                            '(nano.+)|')  # needs |
+        dimensionality_prefix = ('2D|'
+                                 'ultrathin|'
+                                 '2-dimensional|')
+        processing_prefix = '(non\-?\s?)?annealed|(non\-?\s?)?sintered|'
+        crystallinity_prefix = ('(poly|mono)?crystal(line)?|'
+                                'amorphous|')
+        crystal_structure_prefix = ('cubic|'
+                                    'hexagonal|'
+                                    'tetragonal|'
+                                    'rhombohedral|'
+                                    'trigonal|'
+                                    'orthorhombic|'
+                                    'monoclinic|'
+                                    'triclinic|')
+        size_prefix = '(?:[0-9]{1,3}-[nmμ]m-(?:diameter|length|width|thickness))|'  # captures things such as 89-nm-diameter Bi2Te3
+        doping_prefix = ('percentile|'
+                         'pure|'
+                         'pristine|'
+                         'undoped|'
+                         'unpoled|' 
+                         'uncoated|'
+                         'coated|'
+                         'poled|'
+                         'doped|'
+                         'holey|'
+                         'unadulterated|'
+                         'unfilled|'
+                         'nonstoichiometric|'
+                         'stoichiometric|'
+                         'substituted|'
+                         'defect(ed)?|'
+                         'modified')
+
+        self.single_word_prefix = kwargs.get(
+            "single_word_prefix", R(('^' + structure_prefix + dimensionality_prefix + processing_prefix + crystallinity_prefix + crystal_structure_prefix + size_prefix + doping_prefix + '$'), re.I)
+        )
+        self.dual_word_prefix = kwargs.get(
+            "dual_word_prefix",
+            R(r'^(?:p|n|2|two|poly|misfit|mono|few|single|electron|hole|donor|carrier|acceptor|defect|vacancy|quantum|non|as)$',
+              re.I)
+            + Optional(T('HYPH'))
+            + R(r'^(?:type|doped|containing|substituted|free|D|crystal(?:line)?|walled|dimensional|layer(?:ed)?|dots|stoichiometric|hydrated|modified|grown)$',
+                re.I)
+        )
+
+        self.doping_prefix = kwargs.get(
+            "doping_prefix",
+            W("(") +
+            R(r'^(?:1)$',
+              re.I)
+            + Optional(T('HYPH'))
+            + R(r'^(?:x)$',
+                re.I)
+            + W(")")
+        )
+
+        # allow parenthesized A‑site mixtures (e.g., (K,Na)) as an include_prefix
+        self.element_list_prefix = kwargs.get(
+            "element_list_prefix",
+            (W("(") + self.metals + OneOrMore(W(",") + self.metals) + W(")")) |
+            (W("(Na,K)"))
+        )
+
+        self.lead_free_prefix = kwargs.get(
+            "dual_word_prefix",
+            R(r'^(?:lead|Pb)$',
+              re.I)
+            + Optional(T('HYPH'))
+            + R(r'^(?:doped|free)$',
+                re.I)
+        )
+
+
+
+        # one or two words suffix
+        self.include_suffix = kwargs.get("include_suffix", Optional(R('thin|thick|single|crystalline|quantum|based')) + R(
+            '^(nano.+)|bulk|dot|ingot|rods?|polymer|composites?|ceramics?|coating|matrix|films?|pellets?|N[WT]s?|QL|^alloys?$|(?:mono|bi|multi)layer|powder|(super)?lattices?|(poly|mono)?crystals?|compounds?|materials?'))
+
+
+
+        # any combination will work, for multiple occurances, for example pure p-type 2 dimensional ZnO nanostructures.
+        # even polycrystalline poly-crystalline p type ZnO composite would work
+        self.include_prefix = kwargs.get(
+            "include_prefix",
+            Not(self.bcm) + (
+                    self.single_word_prefix
+                    | self.dual_word_prefix
+                    | self.doping_prefix
+                    | self.element_list_prefix
+                    | self.lead_free_prefix
+
+            ),
+        )
+
         # Potentially problematic solvent names at the end above...
         self.other_solvent = kwargs.get("other_solvent", default_other_solvent)
 
@@ -1059,18 +1162,51 @@ class _CemFactory:
             Not(self.chemical_name_blocklist)
             + Optional(self.include_prefix)
             + (
-                self.formula
-                ^ self.cm
+                self.cm
+                ^ self.formula
                 ^ self.element_name
                 ^ self.element_symbol
                 ^ self.registry_number
                 ^ self.amino_acid
                 ^ self.amino_acid_name
             )
+            + Optional(self.include_suffix)
         )
+
+        self.piezo_blocklist = kwargs.get(
+            "piezo_blocklist",
+            (
+                    I("XRD") | I("HRXRD") | I("SXRD") | I("SEM") | I("TEM") | I("HRTEM") | I("STEM") | I("SAED") | I("USA") |
+                    I("AFM") | I("PFM") | I("EDS") | I("EDX") | I("XPS") | I("UPS") | I("FTIR") | I("UVVIS") | I("FOM") | I("PL") | I("CL") | I("Raman") | I("XRR") | I("XRF") | I("XAS") | I("XANES") | I("EXAFS") | I("XES") | I("EELS") |
+                    I("TGA") | I("DSC") | I("DTA") | I("BET") | I("CVD") | I("PLD") | I("ALD") | I("(O3") | I("PPT") | I("[001]C") | I("CIP") | I("VPP") |
+                    I("MOCVD") | I("RF") | I("SSCG") | I("SHS") | I("HPHT") | I("PSM") | I("MLD") | I("EC") | I("E0") | I("sE33") | I("sE11") |
+                    I("DFT") | I("FEM") | I("MD") | I("AIMD") | I("VASP") | I("CASTEP") | I("COMSOL") | I("TO") | I("KP") | I("SFSSCG") |
+                    I("GGA") | I("LDA") | I("PAW") | I("PBE") | I("GW") | I("BSE") | I("PLE") | I("TGG") | I("TSSG") | I("IEEE") | I("FZM") | I("MPa") | I("GPa") | I("Pa") |
+                    I("LCR") | I("IV") | I("CV") | I("HV") | I("AC") | I("DC") | I("PE") | I("SE") | I("HBM") | I("pCN") | I("GPa") | I("εRT") | I("PEHT") | I("MRayl") |
+                    I("RT") | I("MPB") | I("TC") | I("TP") | I("SBH") | I("RTGG") | I("TRT") | I("FFF") | I("PENG") | I("PENGs") | I("CPENG") | I("PEG") | I("TENG") | I("TENGs") | I("NLO") |
+                    I("FIB") | I("EBL") | I("PVD") | I("SPS") | I("HIP") | I("III") | I("NW") | I("sE11") | I("εT33") | I("NW") | I("NWs") | I("ACP") | I("DCP") | I("1Cl") | I("1Br") | I("TC4") |
+                    I("ICP") | I("MS") | I("NMR") | I("XAS") | I("XANES") | I("EXAFS") | I("XES") | I("XRF") | I("CH2") | I("DMAc") | I("HFP") | I("TR") | I("P4mm") | I("CSS") | I("CSSed") | I("TTB") | I("21MRayls")
+            )
+        )
+
+        piezo_abbreviation_name_options = Group(
+            Not(self.piezo_blocklist)
+            + Optional(self.include_prefix)
+            + R(r"(?:\d(?:\.\d+)?|\.\d+)?\s*[A-Z][A-Z0-9:\-\(\)]+(?:\s*[-–—]\s*(?:\d(?:\.\d+)?|\.\d+)?\s*[A-Z][A-Z0-9:\-\(\)]+)*")
+            + Optional(self.include_suffix)
+        )
+
+
+        # 27Aug: try to see if it works without the abbreviation as the proper name
         self.proper_chemical_name_options = kwargs.get(
-            "proper_chemical_name_options", default_proper_chemical_name_options
+            "proper_chemical_name_options", (default_proper_chemical_name_options | piezo_abbreviation_name_options)
         )
+
+
+        # self.proper_chemical_name_options = kwargs.get(
+        #     "proper_chemical_name_options", default_proper_chemical_name_options
+        # )
+
 
         # Mixtures e.g. 30% mol MnAs + 70% mol ZnGeAs2
         self.mixture_component = kwargs.get(
@@ -1082,25 +1218,117 @@ class _CemFactory:
                 + self.proper_chemical_name_options
             ).add_action(join),
         )
+
         self.mixture_phrase = kwargs.get(
             "mixture_phrase",
-            (self.mixture_component + W("+") + self.mixture_component).add_action(join)(
-                "names"
-            ),
+            (self.mixture_component + (R("\+") | R("and")) + self.mixture_component).add_action(join)("names"),
+        )
+
+        self.doping_percentages = kwargs.get(
+            "doping_percentages",
+            Optional(Optional(R('\(\s?')) + Optional(R('\+')) + Optional(T('CD')) + Optional(R('(mol|at|vol|wt)\.?')) + R('%') + Optional(R('\s?\)')) + Optional(W('of'))),
+        )
+
+        self.fix_prefix = kwargs.get(
+            "fix_prefix",
+            Not(self.proper_chemical_name_options) + (self.single_word_prefix | self.dual_word_prefix),
+        )
+
+        self.chemical_name_joining_options = kwargs.get(
+            "chemical_name_joining_options",
+            (self.proper_chemical_name_options | self.mixture_phrase) +
+             ZeroOrMore(self.joining_characters + Optional(R('(?:\*\*)|(?:\d+)|(?:x|y)') + R('%')) +
+             (self.proper_chemical_name_options | self.mixture_phrase))
+             ,
+        )
+
+        self.strict_chemical_name_joining_options = kwargs.get(
+            "strict_chemical_name_joining_options",
+            (self.proper_chemical_name_options | self.mixture_phrase) +
+             OneOrMore(self.joining_characters + Optional(R('(?:\*\*)|(?:\d+)|(?:x|y)') + R('%')) +
+             (self.proper_chemical_name_options | self.mixture_phrase))
+             ,
+        )
+
+        edited_Regex = R('^doped|rich|free|incorporated|integrated|decorated|implanted|coated|prepared|added|alloyed|treated|filled|mixed|deficient|substituted|containing|modified$')
+        multi_str = 'co|dual|multi|double'
+
+        substrate_options = I('glass') | I('mica') | I('ceramic')
+
+        self.strict_on = kwargs.get(
+            "strict_on",
+                (
+                        self.chemical_name_joining_options + Optional(R("films?")) + Optional(R('^[-–‐‑‒–—―]$')) + Optional(W('grown')|W('deposited')) + Optional(R('^[-–‐‑‒–—―]$')) + R('ont?o?') + Optional(R('^[-–‐‑‒–—―]$')) + Optional(W('a')) + Optional(R('^[-–‐‑‒–—―]$')) + Optional(self.fix_prefix) + (self.proper_chemical_name_options | self.mixture_phrase | substrate_options) + Optional(R('substrates?'))).add_action(join),)
+
+        self.strict_doping_in = kwargs.get(
+            "strict_doping_in",
+            (
+                (self.proper_chemical_name_options | self.informal_values) + Optional(R("films?")) + Optional(R('^[-–‐‑‒–—―]$')) + Optional(
+                W('doping')) + Optional(R('^[-–‐‑‒–—―]$')) + R('ont?o?|in(to)?') + Optional(R('^[-–‐‑‒–—―]$')) + Optional(
+                W('a')) + Optional(R('^[-–‐‑‒–—―]$')) + Optional(self.fix_prefix) + (
+                                self.proper_chemical_name_options | self.mixture_phrase | substrate_options) + Optional(
+                R('substrates?'))).add_action(join), )
+
+        self.strict_multi_doped = kwargs.get(
+            "strict_multi_doped",
+                (self.chemical_name_joining_options + W('and') + self.proper_chemical_name_options + R('^' + multi_str + '[-–‐‑‒–—―]?doped$') + Optional(self.fix_prefix) + (self.proper_chemical_name_options | self.mixture_phrase)).add_action(join),
+        )
+
+        self.strict_edited = kwargs.get(
+            "strict_edited",
+                (self.chemical_name_joining_options + OneOrMore(Optional(R('^' + multi_str + '$')) + Optional(R('^[-–‐‑‒–—―]$')) + edited_Regex + Optional(self.fix_prefix) + (self.proper_chemical_name_options | self.mixture_phrase))).add_action(join),
+        )
+
+        self.flexible_chemical_name_options = kwargs.get(
+            "flexible_chemical_name_options",
+            (
+                Optional(self.fix_prefix)
+                + (
+                    self.strict_chemical_name_joining_options
+                    | self.chemical_name_joining_options
+                    | self.proper_chemical_name_options # allow single‑component names
+                    | self.mixture_phrase
+                )
+            ).add_action(join),
         )
 
         self.chemical_name_options = kwargs.get(
             "chemical_name_options",
-            (self.proper_chemical_name_options | self.mixture_phrase)
-            + ZeroOrMore(
-                self.joining_characters
-                + (self.proper_chemical_name_options | self.mixture_phrase)
-            ),
+            self.strict_on | self.strict_doping_in | self.strict_multi_doped | self.strict_edited | self.flexible_chemical_name_options,
         )
+
+        self.chemical_name_percentage_doping_and_affixes = kwargs.get(
+            "chemical_name_percentage_doping_and_affixes",
+            (
+             self.doping_percentages + ZeroOrMore(self.fix_prefix) +
+             self.doping_percentages + self.chemical_name_options +
+             self.doping_percentages + Optional(R("\+|\-")) + Optional(self.chemical_name_options) + ZeroOrMore(self.include_suffix) +
+             self.doping_percentages + Optional(R("\+|\-")) + Optional(self.chemical_name_options) + ZeroOrMore(self.include_suffix)),
+        )
+
+        # NB doping percentages are optional in their definition
+        # e.g. Pb0.98Na0.02Se + 4 % CdTe. Also added sample etc., e.g. Bi2S3 sample with 2 mol% LaCl3 doping
+        edited_with = Optional(R('compound|sample|system|material')) + Optional(
+            R('doped|mixed|enriched|alloyed|substituted|added|modified|\+')) + \
+                      Optional(W('(')) + R(
+            'with(?:out)?|via') + OneOrMore(Optional(W('and')|R('\+')) + self.doping_percentages + self.chemical_name_joining_options + Optional(W(')')))
+        # to catch things such as 'The sample PbTe–4%SrTe doped with 2% Na displayed ZT = 1.3 at 300 K' (or without the number just 'PbTe–4%SrTe doped with Na')
+
+        based_materials = Optional(T('HYPH')) + (W('based') | W('type')) + Optional(
+            R('(?:compound|sample|system|material)s?'))
 
         self.chemical_name = kwargs.get(
             "chemical_name",
-            (Optional(self.include_prefix) + self.chemical_name_options)("names")
+            (
+                Optional(self.include_prefix)
+                + (
+                    self.chemical_name_percentage_doping_and_affixes
+                    | self.chemical_name_options
+                )
+                + Optional(based_materials)
+                + Optional(edited_with)
+                + Optional(self.include_suffix)
+            )("names")
             .add_action(join)
             .add_action(fix_whitespace),
         )
@@ -1205,14 +1433,22 @@ class _CemFactory:
             )("compound"),
         )
 
-        # Chemical name with a doped label after
+        # Chemical name followed by simple “doped with X”, or “co‑doped with X and Y” phrases
         self.name_with_doped_label = kwargs.get(
             "name_with_doped_label",
             (
                 self.chemical_name
-                + OneOrMore(delim | I("with") | I("for"))
-                + self.doped_chemical_label
-            )("compound"),
+                + Optional(self.doping_percentages)
+                + (
+                    I("co") + Optional(T("HYPH", tag_type="pos_tag")) + I("doped")
+                    | I("dual") + Optional(T("HYPH", tag_type="pos_tag")) + I("doped")
+                    | I("substituted")
+                    | I("doped")
+                )
+                + Optional(I("with"))
+                + self.proper_chemical_name_options
+                + ZeroOrMore((I("and") | W(",")) + self.proper_chemical_name_options)
+            )("names").add_action(join),
         )
 
         # Chemical name with an informal label after
@@ -1233,9 +1469,8 @@ class _CemFactory:
         self.cem = kwargs.get(
             "cem",
             (
-                self.label_before_name
-                | self.name_with_informal_label
-                | self.name_with_doped_label
+                 self.name_with_informal_label
+                | self.label_before_name
                 | self.lenient_name_with_bracketed_label
                 | self.name_with_comma_within
                 | self.name_with_optional_bracketed_label
@@ -1390,8 +1625,8 @@ class _CemFactory:
 
         default_names_only = Group(
             (
-                self.solvent_name
-                | self.chemical_name
+                # self.solvent_name | # removed for piezoelectric materials specifically
+                self.chemical_name
                 | self.likely_abbreviation
                 | (
                     Start()
@@ -1416,8 +1651,8 @@ class _CemFactory:
             "labels_only",
             Group(
                 (
-                    self.doped_chemical_label
-                    | self.informal_chemical_label
+                    # self.doped_chemical_label |
+                    self.informal_chemical_label
                     | self.numeric
                     | Every([R(r"^([A-Z]\d{1,3})$"), Not(self.bcm | self.icm)])
                     | self.strict_chemical_label

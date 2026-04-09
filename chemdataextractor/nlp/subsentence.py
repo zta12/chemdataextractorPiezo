@@ -45,6 +45,7 @@ class SubsentenceExtractor(object):
     """
 
     trigger_words = {"and", "or"}
+    # trigger_words = {"or"}  # zt256: experiment with no "and" as trigger word
     disallowed_conjunctions = {"/", ":"}
 
     def __init__(self, max_subsentences=12):

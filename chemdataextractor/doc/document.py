@@ -11,11 +11,11 @@ from __future__ import unicode_literals
 
 from abc import ABCMeta, abstractproperty
 from operator import index
-from pprint import pprint
 import collections
 import io
 import json
 import logging
+
 import copy
 
 
@@ -466,78 +466,78 @@ class Document(BaseDocument):
                             if abbrev in compound.names and name not in compound.names:
                                 compound.names.add(name)
 
-        # Merge Compound records with any shared name/label
-        len_l = len(records)
-        log.debug(records)
-        i = 0
-        removed_records = []
-        while i < (len_l - 1):
-            j = i + 1
-            while j < len_l:
-                r = records[i]
-                other_r = records[j]
-                r_compound = None
-                if isinstance(r, Compound):
-                    r_compound = r
-                elif hasattr(r, "compound") and isinstance(r.compound, Compound):
-                    r_compound = r.compound
-                other_r_compound = None
-                if isinstance(other_r, Compound):
-                    other_r_compound = other_r
-                elif hasattr(other_r, "compound") and isinstance(
-                    other_r.compound, Compound
-                ):
-                    other_r_compound = other_r.compound
-                if r_compound and other_r_compound:
-                    # Strip whitespace and lowercase to compare names
-                    r_names = r_compound.names
-                    if r_names is None:
-                        r_names = []
-
-                    other_r_names = other_r_compound.names
-                    if other_r_names is None:
-                        other_r_names = []
-
-                    rnames_std = {"".join(n.split()).lower() for n in r_names}
-                    onames_std = {"".join(n.split()).lower() for n in other_r_names}
-
-                    # Clashing labels, don't merge
-                    if (
-                        r_compound.labels is not None
-                        and other_r_compound.labels is not None
-                        and len(r_compound.labels - other_r_compound.labels) > 0
-                        and len(other_r_compound.labels - r_compound.labels) > 0
-                    ):
-                        j += 1
-                        continue
-
-                    if (
-                        r_compound.labels is not None
-                        and other_r_compound.labels is not None
-                        and rnames_std is not None
-                        and onames_std is not None
-                        and (
-                            any(n in rnames_std for n in onames_std)
-                            or any(
-                                l in r_compound.labels for l in other_r_compound.labels
-                            )
-                        )
-                    ):
-                        r_compound.merge(other_r_compound)
-                        other_r_compound.merge(r_compound)
-                        if isinstance(r, Compound) and isinstance(other_r, Compound):
-                            j_record = records.pop(j)
-                            i_record = records.pop(i)
-                            if i_record == r_compound:
-                                removed_records.append(j_record)
-                            else:
-                                removed_records.append(i_record)
-                            records.append(r_compound)
-                            len_l -= 1
-                            i -= 1
-                        break
-                j += 1
-            i += 1
+        # # Merge Compound records with any shared name/label
+        # len_l = len(records)
+        # log.debug(records)
+        # i = 0
+        # removed_records = []
+        # while i < (len_l - 1):
+        #     j = i + 1
+        #     while j < len_l:
+        #         r = records[i]
+        #         other_r = records[j]
+        #         r_compound = None
+        #         if isinstance(r, Compound):
+        #             r_compound = r
+        #         elif hasattr(r, "compound") and isinstance(r.compound, Compound):
+        #             r_compound = r.compound
+        #         other_r_compound = None
+        #         if isinstance(other_r, Compound):
+        #             other_r_compound = other_r
+        #         elif hasattr(other_r, "compound") and isinstance(
+        #             other_r.compound, Compound
+        #         ):
+        #             other_r_compound = other_r.compound
+        #         if r_compound and other_r_compound:
+        #             # Strip whitespace and lowercase to compare names
+        #             r_names = r_compound.names
+        #             if r_names is None:
+        #                 r_names = []
+        #
+        #             other_r_names = other_r_compound.names
+        #             if other_r_names is None:
+        #                 other_r_names = []
+        #
+        #             rnames_std = {"".join(n.split()).lower() for n in r_names}
+        #             onames_std = {"".join(n.split()).lower() for n in other_r_names}
+        #
+        #             # Clashing labels, don't merge
+        #             if (
+        #                 r_compound.labels is not None
+        #                 and other_r_compound.labels is not None
+        #                 and len(r_compound.labels - other_r_compound.labels) > 0
+        #                 and len(other_r_compound.labels - r_compound.labels) > 0
+        #             ):
+        #                 j += 1
+        #                 continue
+        #
+        #             if (
+        #                 r_compound.labels is not None
+        #                 and other_r_compound.labels is not None
+        #                 and rnames_std is not None
+        #                 and onames_std is not None
+        #                 and (
+        #                     any(n in rnames_std for n in onames_std)
+        #                     or any(
+        #                         l in r_compound.labels for l in other_r_compound.labels
+        #                     )
+        #                 )
+        #             ):
+        #                 r_compound.merge(other_r_compound)
+        #                 other_r_compound.merge(r_compound)
+        #                 if isinstance(r, Compound) and isinstance(other_r, Compound):
+        #                     j_record = records.pop(j)
+        #                     i_record = records.pop(i)
+        #                     if i_record == r_compound:
+        #                         removed_records.append(j_record)
+        #                     else:
+        #                         removed_records.append(i_record)
+        #                     records.append(r_compound)
+        #                     len_l -= 1
+        #                     i -= 1
+        #                 break
+        #         j += 1
+        #     i += 1
 
         # Be smarter about merging: Merge with closest records instead
         # of earlier records always having precedence
@@ -595,11 +595,8 @@ class Document(BaseDocument):
         for record in records:
             if (self.models and type(record) in self.models) or not self.models:
                 record._clean()
-                # print("\nCLEANEDRECORD:", record.required_fulfilled, record not in cleaned_records)
-                # pprint(record.serialize())
                 if record.required_fulfilled and record not in cleaned_records:
                     cleaned_records.append(record)
-
         cleaned_records.remove_subsets()
 
         # Reset updatables

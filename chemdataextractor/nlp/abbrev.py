@@ -127,9 +127,11 @@ class AbbreviationDetector(object):
         max_length = self._max_long_length(abbr)
         # print(max_length)
         if start is not None and end is not None:
+            # print("stage 1")
             if end - start <= max_length and self._is_valid_long(
                 abbr, tokens[start:end]
             ):
+                # print("stage 1", start, end)
                 return start, end
         elif start is None and end is not None:
             # Expand long backwards from end
@@ -141,10 +143,13 @@ class AbbreviationDetector(object):
                     # ab-cd-ef should be counted as 1 token,  number tokens minus number of hyphens minus the number of tokens due to splitting on hyphens
                     return None
                 else:
+                    # print("stage 2")
                     if self._is_valid_long(abbr, long_tokens):
+                        # print("stage 2", end - i, end)
                         return (end - i, end)
                     i += 1
                 if i > end:
+                    # print("stage 2 None")
                     return None
 
         elif start is not None and end is None:
@@ -157,10 +162,14 @@ class AbbreviationDetector(object):
                 if len(long_tokens) - 2 * num_hyph > max_length:
                     return None
                 else:
+                    # print("stage 3")
+                    # print(len(tokens), start, start + i)
                     if self._is_valid_long(abbr, long_tokens):
+                        # print("stage 3", start, start + i)
                         return (start, start + i)
                     i += 1
-                if start + i == len(tokens):
+                if start + i >= len(tokens):
+                    # print("stage 3 None")
                     return None
 
     def _is_valid_long(self, abbr, tokens):
@@ -171,6 +180,8 @@ class AbbreviationDetector(object):
             if "@" in long:
                 return False
             l_i = len(long) - 1
+            # print("abbrev", abbr)
+            # print("long", long)
             for a_i in range(len(abbr) - 1, -1, -1):
                 current = abbr[a_i].lower()
                 # print('current: %s' % current)
@@ -211,7 +222,9 @@ class AbbreviationDetector(object):
             longs.update(newlongs)
         for long in longs:
             if _is_valid(abbr, long):
+                # print('Valid long: %s' % long)
                 return True
+        # print('No valid long found for abbreviation: %s' % abbr)
         return False
 
     def _filter_candidates(self, tokens, candidates):

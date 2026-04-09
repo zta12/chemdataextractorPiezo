@@ -23,5 +23,5 @@ from .elements import (
     Group,
     SkipTo,
 )
-from .auto import BaseAutoParser, AutoSentenceParser, AutoTableParser
+from .auto import BaseAutoParser, AutoSentenceParser, AutoTableParser, AutoTableParserPlus
 from .base import BaseParser, BaseSentenceParser, BaseTableParser

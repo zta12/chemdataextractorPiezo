@@ -12,7 +12,6 @@ import io
 import os
 from os.path import basename
 import joblib, pickle
-import time
 from collections import OrderedDict
 from pprint import pprint
 import numpy as np
@@ -25,7 +24,7 @@ import gc
 from ..doc.document import Document, Paragraph
 from ..doc.text import Sentence
 from ..model.base import BaseModel
-from ..parse.auto import AutoSentenceParser
+from ..parse.auto import AutoSentenceParserSB
 from ..model import Compound, FloatType, StringType
 from ..parse import Any, I, OneOrMore, Optional, R, W, ZeroOrMore, join, merge
 from ..parse.cem import chemical_name
@@ -42,7 +41,7 @@ log = logging.getLogger(__name__)
 
 
 class Snowball(BaseSentenceParser):
-    
+
     """
     Main Snowball class
     Usage: see the Snowball_Manual.ipynb file
@@ -65,7 +64,7 @@ class Snowball(BaseSentenceParser):
                  file_name = None,
                  clustering_method = 'max',
                  second_round = True,
-                 compound_filter = None, 
+                 compound_filter = None,
                  phrase_filter = None,
                  normalization = True):
 
@@ -120,7 +119,7 @@ class Snowball(BaseSentenceParser):
 
         if self.input_tsim_l > tsim_h:
             raise ValueError("tsim_l must be smaller than tsim_h")
-        
+
         if clustering_method not in ["all", "best", "first", "max", "min"]:
             raise ValueError("Invalid clustering method, it can be best / all / first / max / min.")
 
@@ -131,7 +130,7 @@ class Snowball(BaseSentenceParser):
 
         """
         place holder for compound_filter and phrase_filter, which returns a boolean indicating whether a compound/phrase is kept or not.
-        this default filter keeps everything. 
+        this default filter keeps everything.
         """
         return True
 
@@ -194,7 +193,7 @@ class Snowball(BaseSentenceParser):
     def prefix_length(self):
         return self.input_prefix_length
 
-    
+
     @prefix_length.setter
     def prefix_length(self, new_prefix_length):
 
@@ -227,7 +226,7 @@ class Snowball(BaseSentenceParser):
 
         return self.input_prefix_weight
 
-    
+
     @prefix_weight.setter
     def prefix_weight(self, new_prefix_weight):
 
@@ -242,10 +241,10 @@ class Snowball(BaseSentenceParser):
 
     @property
     def middle_weight(self):
-        
+
         return self.input_middle_weight
 
-    
+
     @middle_weight.setter
     def middle_weight(self, new_middle_weight):
 
@@ -260,10 +259,10 @@ class Snowball(BaseSentenceParser):
 
     @property
     def suffix_weight(self):
-        
+
         return self.input_suffix_weight
 
-    
+
     @suffix_weight.setter
     def suffix_weight(self, new_suffix_weight):
 
@@ -314,14 +313,13 @@ class Snowball(BaseSentenceParser):
 
         # check the type of other_model: list or Snowball instance; jump to import_from_list if needed
         if isinstance(other_model, list):
-            # print("loading from list")
             self.import_from_list(path, confidence_limit)
             return
 
         if other_model.model != self.model:
             # raise ValueError('Property model is different, cannot load data.')
             print("Loading from a different property: {}.".format(other_model.model.__name__))
-        
+
         i = 0
         # copy unclustered phrases from other model
         for p in other_model.phrases:
@@ -345,13 +343,13 @@ class Snowball(BaseSentenceParser):
                         p.reset_elements(self.prefix_length, self.suffix_length)
                     self.phrases.append(p)
                     i += 1
-        
+
         self.save()
         print('Loaded {} phrases from: {}.\n'.format(i, other_model.file_name))
 
         return
 
-    
+
     def import_from_list(self, path, confidence_limit=1.0):
 
         """
@@ -365,8 +363,7 @@ class Snowball(BaseSentenceParser):
 
         with open(path, 'rb') as f:
             other_list = pickle.load(f)
-        
-        # print(f'Importing labelled sentences from {path}.')
+
 
         i = 0
         for p in other_list:
@@ -405,7 +402,7 @@ class Snowball(BaseSentenceParser):
             for p in c.phrases:
                 temp = copy.copy(p)
                 temp.cluster_label = None
-                phrase_list.phrases.append(temp)
+                phrase_list.append(temp)
 
         with open(path, 'wb') as f:
             pickle.dump(phrase_list, f)
@@ -443,7 +440,7 @@ class Snowball(BaseSentenceParser):
             f.write("Model contains {} unclustered phrases.\n\n".format(len(self.phrases)))
             for p in self.phrases:
                 f.write("{0.full_sentence} | confidence = {0.confidence:.5f}\n".format(p))
-                    
+
         if details:
             with io.open("{0.save_dir}{0.file_name}_patterns.txt".format(self), 'w+', encoding='utf-8') as f:
                 for c in self.clusters:
@@ -484,7 +481,7 @@ class Snowball(BaseSentenceParser):
                     self.train_from_document(s)
                 else:
                     print('untrainable: list element is not a Sentence or a Document')
-        
+
         else:
             print('untrainable: invalid corpus')
 
@@ -500,7 +497,7 @@ class Snowball(BaseSentenceParser):
         Arguments:
             filename {str} -- the file path to parse
         """
-        
+
         if basename(filename) in self.trained_files:
             print(f'Already trained: {basename(filename)}\n')
         else:
@@ -549,8 +546,7 @@ class Snowball(BaseSentenceParser):
         candidate_found = False
         problem = True
         candidate_relationships = self.find_candidates(s.tagged_tokens)
-        # print(len(candidate_relationships))
-        
+
         if len(candidate_relationships) == 0:
             pass
         elif len(candidate_relationships) <= self.entity_training_threshold: # relation-based training
@@ -568,7 +564,6 @@ class Snowball(BaseSentenceParser):
             pprint(self.find_entity(s.tagged_tokens))
             print(" ")
             grouped_entities = self.group_entity(self.find_entity(s.tagged_tokens))[0]
-            # pprint(grouped_entities)
 
             # set the number of relationships from user
             while True:
@@ -585,7 +580,6 @@ class Snowball(BaseSentenceParser):
                     continue
                 else:
                     break
-            # print(num_of_relationships)
 
             # rearrange entity tags for better visuals
             main_model = self.model.__name__.lower()
@@ -595,7 +589,6 @@ class Snowball(BaseSentenceParser):
                     continue
                 else:
                     tag_list.extend([tag+"__specifier", tag+"__raw_value", tag+"__raw_units"])
-            # pprint(tag_list)
 
             # construct relationships from entities
             chosen_candidates = []
@@ -617,14 +610,12 @@ class Snowball(BaseSentenceParser):
                     check = input("Relation is not valid, press Enter to proceed, or Ctrl + C to abort.")
                 print("\nRelation {}: {}\n".format(i, r))
                 chosen_candidates.append(r)
-            # pprint(chosen_candidates)
 
             # construct phrase from relationships
             if chosen_candidates:
                 new_phrase = Phrase(s.raw_tokens, chosen_candidates, self.prefix_length, self.suffix_length, confidence=1.0, label=str(self.num_of_phrases), training=True, root_name=self.model.__name__.lower(), all_names=list(self.detailed_model.keys()))
                 self.phrases.append(new_phrase)
                 self.save()
-                # print(new_phrase)
 
         return candidate_found
 
@@ -688,20 +679,16 @@ class Snowball(BaseSentenceParser):
             entities_list {list} -- all entities found in the tokens
         """
 
-        # print(tagged_tokens, "\n\n")
         entities_list = []
-        sentence_parser = AutoSentenceParser(lenient=True)
+        sentence_parser = AutoSentenceParserSB(lenient=True)
         all_models = [] # individual models, not just names
-        # print(type(tagged_tokens), tagged_tokens)
         tokens = [token[0] for token in tagged_tokens]
-        # print(tokens)
 
         for model in self.model.flatten(): # random order
             if model.__name__ == 'Compound':
                 continue
             elif model not in all_models:
                 all_models.append(model)
-        # print(all_models)
 
         # detect all entities matched by model
         for model in all_models:
@@ -710,28 +697,21 @@ class Snowball(BaseSentenceParser):
             if results:
                 for result in results:
                     # check this line if POS tagging is not good
-                    # print(model.__name__, '\n', etree.tostring(result[0]), '\n')
                     for text, tag, parse_expression in self.retrieve_entities(model, result[0]):
-                        # print("text and tag:", text, tag, "\n")
                         if tag.endswith('raw_units'):
                             if text.endswith('('): # remove left bracket (and space) of raw_units
                                 text = text.split(' (')[0].split('(')[0]
                             elif text.endswith(')'): # remove right bracket (and space) of raw_units
                                 text = text.split(' )')[0].split(')')[0]
                         pattern = Sentence(text).raw_tokens
-                        # print(model.__name__, "pattern: ", pattern, tag)
+
                         for index in KnuthMorrisPratt(tokens, pattern):
-                            # print("index: ", index)
                             entity = Entity(text, tag, parse_expression, index, index + len(pattern))
                             if entity in entities_list:
                                     break
                             else:
                                 entities_list.append(entity)
         entities_list.sort(key=attrgetter('start', 'tag', 'text'))
-        # pprint(self.detailed_model)
-        # print("entities_list:")
-        # pprint(entities_list)
-        # print("\n\n")
 
         if not entities_list:
             return []
@@ -741,24 +721,15 @@ class Snowball(BaseSentenceParser):
         for entity in entities_list:
             if entity.tag not in entity_tags:
                 entity_tags.append(entity.tag)
-        # print(entity_tags)
-
-        # insert your custom entity here
-        # entities_list.append(Entity("CTPA", "compound__names", parse_expression, 19, 20))
-        # entities_list.append(Entity("1.1", "bandgaptemp__raw_value", parse_expression, 34, 35))
 
         for name, detail in self.detailed_model.items():
             for attribute, requirement in detail.items():
                 if requirement[0] and requirement[1]:
                     if '__'.join((name, attribute)) not in entity_tags: # entity required but not present
-                        # print('triggered', '__'.join((name, attribute)))
                         return []
                 elif not requirement[0] and requirement[1]:
                     if '__'.join((name, attribute)) not in entity_tags: # remove everything about this property
                         entities_list = [entity for entity in entities_list if not entity.tag.startswith(name)]
-        # print('Final entities:')
-        # pprint(entities_list)
-        # print(' ')
 
         return entities_list
 
@@ -786,13 +757,10 @@ class Snowball(BaseSentenceParser):
                 full_model_list.append([name])
             else:
                 full_model_list.append([name, None])
-        
+
         grouped_model_list = []
         for model_combo in product(*full_model_list):
             grouped_model_list.append([i for i in list(model_combo) if i is not None])
-        # pprint(grouped_model_list)
-        # pprint(entities_list)
-        # print(' ')
 
         # generate all possible entity groups specified by model requirements
         entity_package = []
@@ -807,8 +775,6 @@ class Snowball(BaseSentenceParser):
                     grouped_entities[entity.tag].append(entity)
             if grouped_entities not in entity_package:
                 entity_package.append(grouped_entities)
-        # pprint(entity_package[0])
-        # print(' ')
 
         return entity_package
 
@@ -834,9 +800,6 @@ class Snowball(BaseSentenceParser):
                 r = Relation(temp, confidence=1.0)
                 if r.is_valid(value_before_unit=self.value_before_unit):
                     candidate_relationships.append(r)
-        # print('all candidate relationships:')
-        # pprint(candidate_relationships)
-
         return candidate_relationships
 
 
@@ -848,7 +811,7 @@ class Snowball(BaseSentenceParser):
         Arguments:
             model {QuantityModel object} -- ChemDataExtractor property model
             result {lxml.etree.element} -- The parse result
-        
+
         Yields:
             (text, tag, parse_expression) -- an entity
         """
@@ -859,7 +822,6 @@ class Snowball(BaseSentenceParser):
                     yield entity
         else:
             for tag, field in model.fields.items():
-                # print(tag))
                 if hasattr(field, 'model_class'): # then it is a nested property or a compound
                     for nested_entity in self.retrieve_entities(field.model_class, result.xpath('./' + tag)):
                         yield nested_entity
@@ -867,7 +829,7 @@ class Snowball(BaseSentenceParser):
                     text_list = result.xpath('./' + tag + '/text()')
                     for text in text_list:
                         yield (text, '__'.join((model.__name__.lower(), tag)), field.parse_expression)
-    
+
 
     def expand_model(self, model):
 
@@ -888,7 +850,7 @@ class Snowball(BaseSentenceParser):
                         yield nested_model
                 else:
                     yield (model.__name__.lower(), tag, [parent_required, field.required])
-                    
+
         detailed_model = {}
         for name, tag, required in get_info(self.model, True):
             if name not in detailed_model.keys():
@@ -897,7 +859,6 @@ class Snowball(BaseSentenceParser):
                 continue
             else:
                 detailed_model[name][tag] = required
-        # pprint(detailed_model)
 
         return detailed_model
 
@@ -919,6 +880,87 @@ class Snowball(BaseSentenceParser):
         return
 
 
+
+    def insert_one(self, phrase, method):
+
+        """
+        insert a phrase into the clusters
+        Arguments:
+            phrase {Phrase} -- the phrase to be inserted
+            method {string} -- clutering method ('all'/'first'/'best'/'max'/'min')
+
+        """
+
+        try:
+            self.single_pass(phrase, method=method)
+        except IndexError:  # TODO need more examples
+            print('Invalid candidates, maybe wrong input?\nphrase {}\n'.format(phrase.label))
+
+        return
+
+    def find_extrema(self, triangle, method):
+        """
+
+        Find the extrema of the similarity triangle
+
+        Arguments:
+            triangle {np.array} -- the similarity triangle
+            method {string} -- clutering method ('max'/'min')
+
+        """
+
+        exts, exts_index = [], []
+        for row_index, row in enumerate(triangle):
+            if np.isnan(row).all():
+                exts.append(float("nan"))
+                exts_index.append(float("nan"))
+            else:
+                if method == "max":
+                    exts.append(np.nanmin(row))
+                    exts_index.append(np.nanargmin(row))
+                elif method == "min":
+                    exts.append(np.nanmax(row))
+                    exts_index.append(np.nanargmax(row))
+
+        if np.isnan(exts).all():
+            return [float("nan"), float("nan")]
+        else:
+            if method == "max":
+                ext = np.nanmin(exts)
+                ext_index = np.nanargmin(exts)
+            elif method == "min":
+                ext = np.nanmax(exts)
+                ext_index = np.nanargmax(exts)
+            result = [ext_index, exts_index[ext_index]]
+
+        return result
+
+
+    def main_cluster_map(self, phrases):
+
+        """
+        generate a map between main-clusters and phrases
+        mapping [list] = [
+            [cluster.order, [phrase.label, ...]],
+            ...
+        ]
+        """
+
+        mapping = []
+        for p in phrases:
+            for i, j in enumerate(mapping):
+                if p.order == j[0]:
+                    p.main_cluster_label = i
+                    j[1].append(int(p.label))
+                    break
+            else:
+                p.main_cluster_label = len(mapping)
+                mapping.append([p.order, [int(p.label), ]])
+
+        return mapping
+
+
+
     def cluster_all(self, method=None):
 
         """
@@ -928,71 +970,6 @@ class Snowball(BaseSentenceParser):
             method {string} -- clutering method ('all'/'first'/'best'/'max'/'min')
 
         """
-
-        def insert_one(phrase, method):
-
-            try:
-                self.single_pass(phrase, method=method)
-            except IndexError: # TODO need more examples
-                print('Invalid candidates, maybe wrong input?\nphrase {}\n'.format(phrase.label))
-
-            return
-
-        def find_extrema(triangle, method):
-
-            exts, exts_index = [], []
-            for row_index, row in enumerate(triangle):
-                if np.isnan(row).all():
-                    exts.append(float("nan"))
-                    exts_index.append(float("nan"))
-                else:
-                    if method == "max":
-                        exts.append(np.nanmin(row))
-                        exts_index.append(np.nanargmin(row))
-                    elif method == "min":
-                        exts.append(np.nanmax(row))
-                        exts_index.append(np.nanargmax(row))
-            # print(exts, "\n", exts_index, "\n")
-
-            if np.isnan(exts).all():
-                return [float("nan"), float("nan")]
-            else:
-                if method == "max":
-                    ext = np.nanmin(exts)
-                    ext_index = np.nanargmin(exts)
-                elif method == "min":
-                    ext = np.nanmax(exts)
-                    ext_index = np.nanargmax(exts)
-                result = [ext_index, exts_index[ext_index]]
-                # print(result, triangle[result[0],result[1]])
-
-            return result
-
-        def main_cluster_map(phrases):
-
-            """
-            generate a map between main-clusters and phrases
-            mapping [list] = [
-                [cluster.order, [phrase.label, ...]], 
-                ...
-            ]
-            """
-
-            # if self.clustered == True:
-                # self.uncluster()
-
-            mapping = []
-            for p in phrases:
-                for i, j in enumerate(mapping):
-                    if p.order == j[0]:
-                        p.main_cluster_label = i
-                        j[1].append(int(p.label))
-                        break
-                else:
-                    p.main_cluster_label = len(mapping)
-                    mapping.append([p.order, [int(p.label), ]])
-
-            return mapping
 
 
         if self.clustered == True:
@@ -1007,15 +984,15 @@ class Snowball(BaseSentenceParser):
         # sequencial single-pass algorithm (SPA)
         if method == "best" or method == "all" or method == "first":
             for phrase in self.phrases:
-                insert_one(phrase, method=method)
+                self.insert_one(phrase, method=method)
                 count += 1
 
         # ordered single-pass (SPA) (similarity triangle)
         elif method == "max" or method == "min":
-            mapping = main_cluster_map(self.phrases)
+            mapping = self.main_cluster_map(self.phrases)
             for main_label, [order, labels] in enumerate(mapping): # within a main-cluster
                 if len(labels) == 1: # skip triangle if only one phrase per main-cluster
-                    insert_one(self.phrases[labels[0]], method="best")
+                    self.insert_one(self.phrases[labels[0]], method="best")
                     count += 1
                 else: # calculate triangle
                     triangle = np.zeros((len(labels), len(labels)))
@@ -1028,18 +1005,14 @@ class Snowball(BaseSentenceParser):
                                 temp_cluster.add_phrase(self.phrases[pi], self.prefix_weight, self.middle_weight, self.suffix_weight)
                                 sim = match(self.phrases[pj], temp_cluster, self.prefix_weight, self.middle_weight, self.suffix_weight)
                                 triangle[i, j] = sim
-                    # print(order, "\n")
-                    # for k in triangle:
-                        # print(["%.2f" % j for j in k])
-                    # print("\n")
-                
+
                     # assign to clusters in pairs to maximize num_of_clusters
                     phrase_list = list(np.arange(len(labels)))
                     while phrase_list:
                         if len(phrase_list) >= 2:
-                            one = find_extrema(triangle, method)
-                            insert_one(self.phrases[labels[one[0]]], method="best")
-                            insert_one(self.phrases[labels[one[1]]], method="best")
+                            one = self.find_extrema(triangle, method)
+                            self.insert_one(self.phrases[labels[one[0]]], method="best")
+                            self.insert_one(self.phrases[labels[one[1]]], method="best")
                             count += 2
                             triangle[one[0], :] = float("nan")
                             triangle[one[1], :] = float("nan")
@@ -1048,14 +1021,11 @@ class Snowball(BaseSentenceParser):
                             phrase_list.remove(one[0])
                             phrase_list.remove(one[1])
                         elif len(phrase_list) == 1:
-                            insert_one(self.phrases[labels[phrase_list[0]]], method="best")
+                            self.insert_one(self.phrases[labels[phrase_list[0]]], method="best")
                             phrase_list.pop(0)
                             count += 1
                             triangle[one[0], :] = float("nan")
-                        # for k in triangle:
-                            # print(["%.2f" % j for j in k])
-                        # print("\n")
-                    
+
         else:
             raise ValueError("Invalid clustering method, it can be best / all / first / max / min.")
 
@@ -1103,7 +1073,6 @@ class Snowball(BaseSentenceParser):
         """
 
         if self.num_of_clusters == 0:
-            # print('create first cluster')
             cluster0 = Cluster(label=str(self.num_of_clusters), training=True)
             cluster0.add_phrase(phrase, self.prefix_weight, self.middle_weight, self.suffix_weight)
             self.clusters.append(cluster0)
@@ -1137,9 +1106,8 @@ class Snowball(BaseSentenceParser):
                 if similarity >= self.tsim_h:
                     cluster.add_phrase(phrase, self.prefix_weight, self.middle_weight, self.suffix_weight)
                     phrase_added = True
-                    
+
         if phrase_added is False:
-            # print('creating a new cluster')
             new_cluster = Cluster(label=str(self.num_of_clusters), training=True)
             new_cluster.add_phrase(phrase, self.prefix_weight, self.middle_weight, self.suffix_weight)
             self.clusters.append(new_cluster)
@@ -1164,7 +1132,6 @@ class Snowball(BaseSentenceParser):
                     break
 
         else:
-            # print('creating a new cluster')
             new_cluster = Cluster(label=str(self.num_of_clusters), training=True)
             new_cluster.add_phrase(phrase, self.prefix_weight, self.middle_weight, self.suffix_weight)
             self.clusters.append(new_cluster)
@@ -1187,12 +1154,11 @@ class Snowball(BaseSentenceParser):
                 similarity = match(phrase, cluster, self.prefix_weight, self.middle_weight, self.suffix_weight)
                 if similarity >= self.tsim_h:
                     sim_dict[str(i)] = similarity
-        
+
         if sim_dict:
             best_idx = int(max(sim_dict, key=sim_dict.get))
             self.clusters[best_idx].add_phrase(phrase, self.prefix_weight, self.middle_weight, self.suffix_weight)
         else:
-            # print('creating a new cluster')
             new_cluster = Cluster(label=str(self.num_of_clusters), training=True)
             new_cluster.add_phrase(phrase, self.prefix_weight, self.middle_weight, self.suffix_weight)
             self.clusters.append(new_cluster)
@@ -1215,11 +1181,8 @@ class Snowball(BaseSentenceParser):
             best_candidate_phrase_sim {float} -- the similarity score of the candidate phrase vs. best matching cluster
         """
 
-        # print("\n\nParsing sentece", ' '.join([t[0] for t in tokens]))
-
         # Use the default tagger to find candidate relationships
         candidate_relations = self.find_candidates(tokens)
-        # print("Candidates", candidate_relations)
         unique_names = set() # TODO may have two compound_names with same text but different start&end
         reduced_candidate_relations = []
         for i in candidate_relations:
@@ -1228,23 +1191,19 @@ class Snowball(BaseSentenceParser):
                     if self.compound_filter(j.text):
                         unique_names.add(j.text)
                         reduced_candidate_relations.append(i)
-        print("unique_names: ", unique_names, '; num of candidate relations:', len(reduced_candidate_relations))
 
         # a sentence can contain multiple relationships (different compound names)
         all_combs = [i for r in range(1, len(unique_names) + 1) for i in islice(combinations(reduced_candidate_relations, r), self.max_candidate_combinations)]
-        print(f'num of all_combs: {len(all_combs)}. ')
-        pprint(all_combs)
 
         # Create a candidate phrase for each possible combination
         all_candidate_phrases = []
         for combination in all_combs:
             rels = [r for r in combination]
             new_rels = copy.copy(rels)
-            
+
             candidate_phrase = Phrase([t[0] for t in tokens], new_rels, self.prefix_length, self.suffix_length, confidence=0.0, label=str(self.num_of_phrases), training=False, root_name=self.model.__name__.lower(), all_names=list(self.detailed_model.keys()))
             if self.phrase_filter(candidate_phrase):
                 all_candidate_phrases.append(candidate_phrase)
-        print('num of all_candidate_phrases:', len(all_candidate_phrases))
 
         # Only pick the phrase with the best confidence score
         best_candidate_phrase = None
@@ -1253,7 +1212,6 @@ class Snowball(BaseSentenceParser):
         best_candidate_phrase_sim = 0
 
         for candidate_phrase in all_candidate_phrases:
-            print("Evaluating candidate", candidate_phrase)
             # For each cluster, compare the candidate phrase to the cluster extraction pattern
             best_match_score = 0
             best_match_cluster = None
@@ -1261,16 +1219,13 @@ class Snowball(BaseSentenceParser):
             count = 0
             for cluster in self.clusters:
                 if candidate_phrase.order != cluster.order: # only use one main-cluster
-                    # print("not same order")
                     continue
                 match_score = match(candidate_phrase, cluster, self.prefix_weight, self.middle_weight, self.suffix_weight)
-                print(cluster.label, match_score)
-                
+
                 if match_score >= self.tsim_l:
-                    # print(f"\nsimilarity = {match_score:.5f}\n\t{candidate_phrase}\n\t{cluster.pattern}\n")
                     confidence_term *= (1.0 - (match_score * cluster.pattern.confidence))
                     count += 1
-                    # print(match_score, cluster.pattern.confidence)
+
                     if match_score > best_match_score:
                         best_match_cluster = cluster
                         best_match_score = match_score
@@ -1280,8 +1235,7 @@ class Snowball(BaseSentenceParser):
                 phrase_confidence_score = 1.0 - confidence_term**(1/coefficient)
             else:
                 phrase_confidence_score = 0.0
-            # print(f"confidenc_term = {confidence_term}")
-            # print(f"Confidence = {phrase_confidence_score}\n")
+
 
             if phrase_confidence_score > best_candidate_phrase_score:
                 best_candidate_phrase_sim = best_match_score
@@ -1289,16 +1243,13 @@ class Snowball(BaseSentenceParser):
                 best_candidate_phrase = candidate_phrase
                 best_candidate_phrase_score = phrase_confidence_score
                 best_candidate_cluster = best_match_cluster
-                
+
         if best_candidate_phrase:
-            # print(best_candidate_phrase_sim)
             for candidate_relation in best_candidate_phrase.relations:
                 candidate_relation.confidence = best_candidate_phrase_score
 
         del all_candidate_phrases
         gc.collect()
-        # print(best_candidate_phrase)
-        # print(best_candidate_cluster.pattern)
 
         return best_candidate_phrase, best_candidate_cluster, best_candidate_phrase_score, best_candidate_phrase_sim
 
@@ -1328,14 +1279,13 @@ class Snowball(BaseSentenceParser):
             if match_score >= self.tsim_l:
                 count += 1
                 confidence_term *= 1.0 - (match_score * phrase.confidence)
-        
+
         if count == 0:
             phrase_confidence_score = 0.0
         elif count == 1:
             phrase_confidence_score = 1.0 - confidence_term
         else:
             phrase_confidence_score = 1.0 - confidence_term**(1/(count))
-        # print(phrase_confidence_score)
 
         return phrase_confidence_score
 
@@ -1356,22 +1306,16 @@ class Snowball(BaseSentenceParser):
             tokens = tokens.tagged_tokens
 
         best_candidate_phrase, best_candidate_cluster, best_candidate_phrase_score, best_candidate_phrase_sim = self.find_best_cluster(tokens)
-        # print(best_candidate_phrase, best_candidate_phrase_score, best_candidate_phrase_sim)
 
-        # only for testing purpose
-        # if testing and best_candidate_phrase is None:
-            # return None, 0, 0
 
-        
         if best_candidate_phrase:
             # second round of confidence calculation if the candidate_phrase is similar enough
-            # print(best_candidate_phrase_sim)
             if self.second_round and best_candidate_phrase_sim >= self.tsim_h:
                 best_candidate_phrase_score = self.find_best_phrase(best_candidate_phrase, best_candidate_cluster)
                 best_candidate_phrase.confidence = best_candidate_phrase_score
                 for relation in best_candidate_phrase.relations:
                     relation.confidence = best_candidate_phrase_score
-            
+
             # update the knowlegde base if the match is very good
             if best_candidate_phrase_sim >= self.tsim_h:
                 best_candidate_cluster.add_phrase(best_candidate_phrase, self.prefix_weight, self.middle_weight, self.suffix_weight)
@@ -1383,11 +1327,6 @@ class Snowball(BaseSentenceParser):
                 self.clusters.append(new_cluster)
 
             self.save()
-            # print(best_candidate_phrase.relations)
-
-            # only for testing purpose, also need to comment out the next 3 lines
-            # if testing:
-            #     return best_candidate_phrase, best_candidate_phrase_score, best_candidate_phrase_sim
 
             for relation in best_candidate_phrase.relations:
                 for model in self.interpret(relation, best_candidate_phrase.full_sentence):
@@ -1395,7 +1334,7 @@ class Snowball(BaseSentenceParser):
 
 
     def _get_data(self, field_name, field, relation_data):
-        
+
         if hasattr(field, 'model_class'): # temperature, compound
             field_result = relation_data[field_name]  # {spec. val. units}
 
@@ -1434,7 +1373,7 @@ class Snowball(BaseSentenceParser):
                 return {}
             if field_result is None and field.required and not field.contextual:
                 raise TypeError('Could not find element for ' + str(field_name))
-                
+
             return {field_name: field_result}
 
 
@@ -1448,7 +1387,6 @@ class Snowball(BaseSentenceParser):
             sentence {str} -- the text version of the sentence
         """
 
-        # print("\n\n", "Interpreting")
         # Set the confidence field if not already set
         if not 'confidence' in self.model.fields.keys():
             setattr(self.model, 'confidence', FloatType())
@@ -1457,7 +1395,6 @@ class Snowball(BaseSentenceParser):
 
         # Get the serialized relation data
         relation_data = relation.serialize()
-        # print(relation_data)
         # Do conversions etc
         models = list(self.model.flatten())
         model_instances = []
@@ -1469,7 +1406,7 @@ class Snowball(BaseSentenceParser):
             else:
                 is_root_instance=False
 
-            # print(model_name)
+            # Check if the model is in the relation data
             model_data = {}
             if model_name in relation_data.keys() and 'specifier' in relation_data[model_name].keys():
                 model_data['specifier'] = relation_data[model_name]['specifier']
@@ -1488,7 +1425,6 @@ class Snowball(BaseSentenceParser):
 
             elif hasattr(model, 'dimensions') and model.dimensions and model_name in relation_data.keys():
                 # the specific entities of a QuantityModel are retrieved explicitly and packed into a dictionary
-                # print(etree.tostring(result))
                 raw_value = relation_data[model_name]['raw_value']
                 raw_units = relation_data[model_name]['raw_units']
                 value = self.extract_value(raw_value)
@@ -1519,17 +1455,16 @@ class Snowball(BaseSentenceParser):
                         log.debug(e)
             model_instance = model(**model_data)
             model_instances.append((model_instance, is_root_instance))
-        
+
         root_model_instance = [i[0] for i in model_instances if i[1]][0]
         for m in model_instances:
             if m[1]:
                 continue
             root_model_instance.merge_all(m[0])
-        
+
 
         # records the parser that was used to generate this record, can be used for evaluation
         root_model_instance.record_method = self.__class__.__name__
 
         yield root_model_instance
-        
 

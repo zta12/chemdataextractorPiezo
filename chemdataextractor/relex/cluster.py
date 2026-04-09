@@ -174,8 +174,6 @@ class Cluster:
                 confidence_term += self.phrases[medoid_idx].confidence * suffix_weight
             else:
                 confidence_term += self.phrases[medoid_idx].confidence * middle_weight / (len(self.order) - 1)
-            print("Pattern element", pattern_elements[element])
-        print(confidence_term)
 
         self.pattern = Pattern(elements=pattern_elements,
                                entities=self.entities,

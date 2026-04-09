@@ -108,6 +108,56 @@ def construct_unit_element(dimensions, max_power=None):
     ).add_action(_clean_units_results)
 
 
+def construct_unit_element_table(dimensions, max_power=None):
+    """More permissive unit element for TABLE headers.
+
+    Table headers frequently use middle dots (·, ⋅) between units (e.g. mV·m·N−1).
+    This helper extends construct_unit_element by treating ·/⋅/* as valid separators.
+    """
+    if not dimensions or not dimensions.units_dict:
+        return None
+
+    units_regex = "^((("
+    for element in magnitudes_dict.keys():
+        units_regex += "(" + element.pattern + ")|"
+    units_regex = units_regex[:-1]
+    units_regex += ")?"
+    units_regex += "("
+
+    # brackets + common separators (added · ⋅ *)
+    units_regex += r"((\(|\[))|((\)|\]))|\-|\/|·|⋅|\*|"
+
+    for element in dimensions.units_dict:
+        units_regex += "(" + element.pattern + ")|"
+
+    units_regex += r"(\/)"
+    numbers_regex = r"\d+"
+
+    if max_power is not None:
+        if not isinstance(max_power, int):
+            raise TypeError(f"max_power should be an integer, not {type(max_power)}")
+        elif max_power <= 2:
+            raise ValueError(f"max_power should be greater than or equal to 2, not {max_power}")
+        elif max_power > 9:
+            raise ValueError(
+                f"max_power should be less than or equal to 9 due to the implementation, not {max_power}"
+            )
+        else:
+            numbers_regex = f"[2-{max_power}]"
+
+    units_regex2 = units_regex + r"|([\+\-–−]?" + numbers_regex + r"(\." + numbers_regex + ")?)"
+    units_regex2 += ")))+$"
+
+    units_regex += "))+"
+    units_regex += units_regex2[1:-2] + "*"
+    units_regex += "$"
+
+    return (
+        R(pattern=units_regex)
+        + ZeroOrMore(R(pattern=units_regex) | R(pattern=units_regex2))
+    ).add_action(_clean_units_results)
+
+
 def _clean_units_results(tokens, start, result):
     """
     Action to remove unmatched brackets
@@ -472,6 +522,116 @@ class AutoSentenceParser(BaseAutoParser, BaseSentenceParser):
         return root_phrase
 
 
+class AutoSentenceParserSB(BaseAutoParser, BaseSentenceParser):
+
+    def __init__(
+        self, lenient=False, chem_name=(cem | chemical_label), activate_to_range=False
+    ):
+        super(AutoSentenceParserSB, self).__init__()
+        self.lenient = lenient
+        self.chem_name = chem_name
+        self.activate_to_range = activate_to_range
+
+    @property
+    def trigger_phrase(self):
+        # Generalised case of trigger_phrase. We go through the fields of the model and
+        # try to find one that is both required and not contextual, and remember the name
+        # of that field so that the trigger_phrase will be that parse expression next time it's called
+        # If none of these are found, trigger_property is set to False, and None is returned.
+        if self._trigger_property is False:
+            return None
+        elif self._trigger_property is not None:
+            return self.model.fields[self._trigger_property].parse_expression
+        else:
+            for field_name, field in self.model.fields.items():
+                if (
+                    field.required
+                    and field.requiredness == 1.0
+                    and not field.contextual
+                ):
+                    self._trigger_property = field_name
+                    return self.model.fields[self._trigger_property].parse_expression
+            if self._trigger_property is None:
+                self._trigger_property = False
+                return None
+
+    @property
+    def root(self):
+        # is always found, our models currently rely on the compound
+        chem_name = self.chem_name
+        try:
+            compound_model = self.model.compound.model_class
+            labels = Group(compound_model.labels.parse_expression("labels"))("compound")
+        except AttributeError:
+            labels = NoMatch()
+        entities = [labels]
+
+        # the chem_name has to be parsed first in order to avoid a conflict with other elements of the model
+        entities.append(chem_name)
+
+        if hasattr(self.model, "dimensions") and not self.model.dimensions:
+            # the mandatory elements of Dimensionless model are grouped into a entities list
+            specifier = self.model.specifier.parse_expression("specifier")
+            value_phrase = value_element()
+            entities.append(specifier)
+            entities.append(value_phrase)
+
+        elif hasattr(self.model, "dimensions") and self.model.dimensions:
+            # the mandatory elements of Quantity model are grouped into a entities list
+            # print(self.model, self.model.dimensions)
+            unit_element = Group(
+                construct_unit_element(self.model.dimensions).with_condition(
+                    match_dimensions_of(self.model)
+                )("raw_units")
+            )
+            specifier = self.model.specifier.parse_expression("specifier")
+            if self.lenient:
+                value_phrase = value_element(
+                    unit_element, activate_to_range=self.activate_to_range
+                ) | value_element(activate_to_range=self.activate_to_range)
+            else:
+                value_phrase = value_element(
+                    unit_element, activate_to_range=self.activate_to_range
+                )
+
+            entities.append(specifier)
+            entities.append(value_phrase)
+
+        elif hasattr(self.model, "specifier") and self.model.specifier:
+            # now we are parsing an element that has no value but some custom string
+            # therefore, there will be no matching interpret function, all entities are custom except for the specifier
+            specifier = self.model.specifier.parse_expression("specifier")
+            entities.append(specifier)
+
+        # the optional, user-defined, entities of the model are added, they are tagged with the name of the field
+        for field in self.model.fields:
+            if field not in [
+                "raw_value",
+                "raw_units",
+                "value",
+                "units",
+                "error",
+                "specifier",
+            ]:
+                if (
+                    self.model.__getattribute__(self.model, field).parse_expression
+                    is not None
+                ):
+                    entities.append(
+                        self.model.__getattribute__(self.model, field).parse_expression(
+                            field
+                        )
+                    )
+
+
+
+        # logic for finding all the elements in any order
+        combined_entities = create_entities_list(entities)
+        root_phrase = OneOrMore(
+            combined_entities + Optional(SkipTo(combined_entities))
+        )("root_phrase")
+        return root_phrase
+
 class AutoTableParser(BaseAutoParser, BaseTableParser):
     """Additions for automated parsing of tables"""
 
@@ -545,6 +705,91 @@ class AutoTableParser(BaseAutoParser, BaseTableParser):
         entities.append(chem_name)
 
         # logic for finding all the elements in any order
+        combined_entities = create_entities_list(entities)
+        root_phrase = OneOrMore(
+            combined_entities + Optional(SkipTo(combined_entities))
+        )("root_phrase")
+        return root_phrase
+
+
+
+# Enhanced AutoTableParser for table-heavy extraction.
+# - More permissive unit parsing for headers (supports middle dots like mV·m·N−1).
+# - Still requires an actual numeric value (no NoValue placeholders).
+class AutoTableParserPlus(BaseAutoParser, BaseTableParser):
+    """Enhanced AutoTableParser for table-heavy extraction.
+
+    - More permissive unit parsing for headers (supports middle dots like mV·m·N−1).
+    - Still requires an actual numeric value (no NoValue placeholders).
+
+    This parser only improves header/unit robustness. Caption/variable fusion (e.g. x=... in caption)
+    should be handled in the table extraction pipeline where caption/header text is available.
+    """
+
+    def __init__(self, chem_name=(cem | chemical_label | lenient_chemical_label)):
+        super(AutoTableParserPlus, self).__init__()
+        self.chem_name = chem_name
+
+    @property
+    def root(self):
+        chem_name = self.chem_name
+        try:
+            compound_model = self.model.compound.model_class
+            labels = Group(compound_model.labels.parse_expression("labels"))("compound")
+        except AttributeError:
+            labels = NoMatch()
+        entities = [labels]
+
+        if hasattr(self.model, "dimensions") and not self.model.dimensions:
+            specifier = self.model.specifier.parse_expression("specifier")
+            value_phrase = value_element()
+            entities.append(specifier)
+            entities.append(value_phrase)
+
+        elif hasattr(self.model, "dimensions") and self.model.dimensions:
+            unit_element = Group(
+                construct_unit_element(self.model.dimensions).with_condition(
+                    match_dimensions_of(self.model)
+                )("raw_units")
+            )
+            specifier = (
+                self.model.specifier.parse_expression("specifier")
+                + Optional(W("/"))
+                + Optional(unit_element)
+            )
+
+            # value may be plain number; units may be in header or adjacent
+            value_phrase = value_element(unit_element) | value_element()
+            value_phrase = value_phrase + Optional(unit_element)
+
+            entities.append(specifier)
+            entities.append(value_phrase)
+
+        elif hasattr(self.model, "specifier") and self.model.specifier:
+            specifier = self.model.specifier.parse_expression("specifier")
+            entities.append(specifier)
+
+        for field in self.model.fields:
+            if field not in [
+                "raw_value",
+                "raw_units",
+                "value",
+                "units",
+                "error",
+                "specifier",
+            ]:
+                if (
+                    self.model.__getattribute__(self.model, field).parse_expression
+                    is not None
+                ):
+                    entities.append(
+                        self.model.__getattribute__(self.model, field).parse_expression(
+                            field
+                        )
+                    )
+
+        entities.append(chem_name)
+
         combined_entities = create_entities_list(entities)
         root_phrase = OneOrMore(
             combined_entities + Optional(SkipTo(combined_entities))

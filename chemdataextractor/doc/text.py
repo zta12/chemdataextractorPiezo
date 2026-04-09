@@ -12,7 +12,6 @@ from abc import abstractproperty
 import collections
 import logging
 import re
-from pprint import pprint
 from deprecation import deprecated
 import unicodedata
 
@@ -58,6 +57,7 @@ from ..model.model import (
     GlassTransition,
 )
 from ..model.contextual_range import SentenceRange
+from ..model.units import QuantityModel
 
 
 log = logging.getLogger(__name__)
@@ -112,6 +112,9 @@ class BaseText(BaseElement):
         """
         if not isinstance(text, str):
             raise TypeError("Text must be a unicode string")
+        # Normalise common approximation symbols that can break downstream regex/parsers
+        # (e.g. quantities like "≈200 pC/N").
+        text = text.replace("≈", "~")
         super(BaseText, self).__init__(**kwargs)
         self._text = text
         self.word_tokenizer = (
@@ -1127,7 +1130,32 @@ class Subsentence(Sentence):
         seen_labels = set()
         skip_parsers = self.document.skip_parsers if self.document is not None else []
 
+        # print(self.text)
+
         for model in self._streamlined_models:
+            # quickly screen out quantity models that are not relevant by their specifiers
+            log.debug('Trying %s' % model)
+            if issubclass(model, QuantityModel):
+                # if there is no digit in the sentence, skip the quantity model
+                if not any(char.isdigit() for char in self.text):
+                    log.debug('Skipping %s as no digit found in the sentence' % model)
+                    # print('Skipping as no digit found in the sentence')
+                    continue
+                if not hasattr(model, 'specifier') or model.specifier.parse_expression is None:
+                    # print(f'Skipping as model {model} does not have a specifier')
+                    log.warning('Quantity model %s does not have a specifier' % model)
+
+                else:
+                    count = 0
+                    for r in model.specifier.parse_expression.scan(self.tokens):
+                        count += 1
+                        break
+                    if count == 0:
+                        # print('Skipping as specifier not found in the sentence')
+                        log.debug('Skipping %s as specifier not found' % model)
+                        continue
+
+
             for parser in model.parsers:
                 if parser in skip_parsers:
                     continue
@@ -1459,12 +1487,23 @@ class RichToken(Token):
             return self.text
         elif key == 1:
             return self.legacy_pos_tag
+        elif key == "legacy_pos_tag":
+            return self.legacy_pos_tag
         elif isinstance(key, str):
             return self.__getattr__(key)
         else:
             raise IndexError("Key" + str(key) + " is out of bounds for this token.")
 
     def __getattr__(self, name):
+        if name == "legacy_pos_tag":
+            pos_tag = self[POS_TAG_TYPE]
+            try:
+                ner_tag = self[NER_TAG_TYPE]
+            except AttributeError:
+                ner_tag = None
+            if ner_tag is not None and ner_tag != "O":
+                return ner_tag
+            return pos_tag
         if name in self._tags.keys():
             return self._tags[name]
         else:
