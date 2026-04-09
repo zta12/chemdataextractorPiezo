@@ -26,11 +26,15 @@ The latest results are updated in 1results.txt`.
 import sys
 import os
 import webbrowser
-from playsound import playsound
 import pickle
 from importlib.resources import files
 import os
 from pprint import pprint
+
+try:
+    from playsound import playsound
+except ImportError:
+    playsound = None
 
 from .. import Document
 
@@ -163,7 +167,7 @@ class Evaluate:
                     pprint(record.serialize())
                     print("    Method:  {}".format(record.record_method))
                     print("    Updated: {}".format(record.updated))
-                    if self.play_sound:
+                    if self.play_sound and playsound is not None:
                         sound_file = files("chemdataextractor") / "eval/sound.mp3"
                         playsound(sound_file)
 
@@ -296,7 +300,7 @@ class Evaluate:
             f.flush()
 
             if self.limits_reached:
-                if self.play_sound:
+                if self.play_sound and playsound is not None:
                     sound_end_file = files("chemdataextractor") / "eval/sound_end.mp3"
                     playsound(sound_end_file)
                 break
