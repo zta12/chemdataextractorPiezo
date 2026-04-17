@@ -155,7 +155,7 @@ class _CemFactory:
             (
                 Optional(I("reference") | I("comparative"))
                 + R(
-                    "^(compound|ligand|chemical|dye|derivative|complex|example|intermediate|product|formulae?|specimen)s?$",
+                    "^(compound|ligand|chemical|dye|derivative|complex|example|intermediate|product|formulae?|preparation|specimen)s?$",
                     re.I,
                 )
             )("roles").add_action(join)
@@ -202,8 +202,7 @@ class _CemFactory:
             "strict_chemical_label",
             Not(self.label_blocklist)
             + (
-                self.alphanumeric
-                | roman_numeral
+                self.alphanumeric #| roman_numeral
                 | self.letter_number
                 | self.prefixed_label
             )("labels"),
@@ -247,7 +246,6 @@ class _CemFactory:
                 + self.label_type
                 + self.lenient_chemical_label
                 + ZeroOrMore((T("CC") | self.comma) + self.lenient_chemical_label)
-                + Not(T("HYPH", tag_type="pos_tag"))
             ),
         )
         #: Chemical label with synthesis of before
@@ -258,7 +256,6 @@ class _CemFactory:
                 + Optional(self.label_type)
                 + self.lenient_chemical_label
                 + ZeroOrMore((T("CC") | self.comma) + self.lenient_chemical_label)
-                + Not(T("HYPH", tag_type="pos_tag"))
             ),
         )
         # Chemical label with to give/afforded etc. before, and some restriction after.
@@ -322,8 +319,8 @@ class _CemFactory:
         self.chemical_label_phrase = kwargs.get(
             "chemical_label_phrase",
             Group(
-                self.doped_chemical_label
-                | self.chemical_label_phrase1
+                #self.doped_chemical_label |
+                self.chemical_label_phrase1
                 | self.chemical_label_phrase2
                 | self.chemical_label_phrase3
             )("chemical_label_phrase"),
@@ -452,7 +449,7 @@ class _CemFactory:
             "chemical_label_phrase",
             Group(
                 self.informal_chemical_label
-                | self.doped_chemical_label
+                # | self.doped_chemical_label
                 | self.chemical_label_phrase1
                 | self.chemical_label_phrase2
                 | self.chemical_label_phrase3
@@ -1192,36 +1189,23 @@ class _CemFactory:
             )
         )
 
-        self.piezo_abbreviation_false_positive_blocklist = kwargs.get(
-            "piezo_abbreviation_false_positive_blocklist",
-            (
-                I("ACS")
-                | I("ART")
-                | I("BACKGROUND")
-                | I("DOI")
-                | I("EP")
-                | I("EXAMPLE")
-                | I("FIG")
-                | I("FIGURE")
-                | I("JOURNALS")
-                | I("PAPER")
-                | I("MP")
-                | I("PREPARATION")
-                | I("REFERENCE")
-                | I("RESULTS")
-                | I("STEP")
-                | I("TABLE")
-                | I("UV")
-                | I("VISIBLE")
-                | R(r"^[IVXLCDM]{1,6}$")
-                | R(r"^(?:US|WO|CN|JP|KR|DE|FR|GB|EU|EP)$")
-            ),
+        piezo_abbreviation_name_options = Group(
+            Not(self.piezo_blocklist)
+            + Optional(self.include_prefix)
+            + R(r"(?:\d(?:\.\d+)?|\.\d+)?\s*[A-Z][A-Z0-9:\-\(\)]+(?:\s*[-–—]\s*(?:\d(?:\.\d+)?|\.\d+)?\s*[A-Z][A-Z0-9:\-\(\)]+)*")
+            + Optional(self.include_suffix)
         )
 
+
+        # 27Aug: try to see if it works without the abbreviation as the proper name
         self.proper_chemical_name_options = kwargs.get(
-            "proper_chemical_name_options",
-            default_proper_chemical_name_options,
+            "proper_chemical_name_options", (default_proper_chemical_name_options | piezo_abbreviation_name_options)
         )
+
+
+        # self.proper_chemical_name_options = kwargs.get(
+        #     "proper_chemical_name_options", default_proper_chemical_name_options
+        # )
 
 
         # Mixtures e.g. 30% mol MnAs + 70% mol ZnGeAs2
@@ -1356,31 +1340,8 @@ class _CemFactory:
         self.likely_abbreviation = kwargs.get(
             "likely_abbreviation",
             (
-                Not(self.piezo_blocklist | self.piezo_abbreviation_false_positive_blocklist)
-                + Optional(self.include_prefix + Optional(hyphen))
+                Optional(self.include_prefix + Optional(hyphen))
                 + R(r"^([A-Z]{2,6}(\-[A-Z]{1,6})?|[A-Z](\-[A-Z]{2,6}))$")
-            )("names")
-            .add_action(join)
-            .add_action(fix_whitespace),
-        )
-
-        self.piezo_abbreviation_name = kwargs.get(
-            "piezo_abbreviation_name",
-            (
-                Not(
-                    self.chemical_name_blocklist
-                    | self.piezo_blocklist
-                    | self.piezo_abbreviation_false_positive_blocklist
-                )
-                + Optional(self.include_prefix)
-                + R(
-                    r"^(?:"
-                    r"[A-Z]{2,8}s?"
-                    r"|[A-Z][A-Z0-9]{1,7}(?:[-/][A-Z0-9]{1,8})+"
-                    r"|[A-Z](?:\([A-Z]{1,4}\))[A-Z0-9]{1,7}(?:[-/][A-Z0-9]{1,8})*"
-                    r")$"
-                )
-                + Optional(self.include_suffix)
             )("names")
             .add_action(join)
             .add_action(fix_whitespace),
@@ -1490,6 +1451,39 @@ class _CemFactory:
             )("names").add_action(join),
         )
 
+        self.piezo_dopant = kwargs.get(
+            "piezo_dopant",
+            (
+                Optional(self.doping_percentages)
+                + (
+                    R(r"^[A-Z][a-z]?$")
+                    |
+                    self.element_symbol
+                    | self.element_name
+                    | self.formula
+                )
+            ).add_action(join).add_action(fix_whitespace),
+        )
+
+        self.leading_doped_piezo_name = kwargs.get(
+            "leading_doped_piezo_name",
+            Group(
+                (
+                    self.piezo_dopant
+                    + ZeroOrMore((I("and") | W(",")) + self.piezo_dopant)
+                    + (
+                        (I("co") + Optional(T("HYPH", tag_type="pos_tag")) + I("doped"))
+                        | (I("dual") + Optional(T("HYPH", tag_type="pos_tag")) + I("doped"))
+                        | (Optional(T("HYPH", tag_type="pos_tag")) + I("doped"))
+                        | I("substituted")
+                    )
+                    + self.chemical_name
+                )("names")
+                .add_action(join)
+                .add_action(fix_whitespace)
+            )("compound"),
+        )
+
         # Chemical name with an informal label after
         self.name_with_informal_label = kwargs.get(
             "name_with_informal_label",
@@ -1501,19 +1495,6 @@ class _CemFactory:
             )("compound"),
         )
 
-        self.piezo_abbreviation_cem = kwargs.get(
-            "piezo_abbreviation_cem",
-            (Optional(self.synthesis_of | self.to_give) + self.piezo_abbreviation_name)(
-                "compound"
-            ),
-        )
-        self.chemical_name_cem = kwargs.get(
-            "chemical_name_cem",
-            (Optional(self.synthesis_of | self.to_give) + self.chemical_name)(
-                "compound"
-            ),
-        )
-
         # to_give_bracketed_label = to_give + lenient_name  # TODO: Come back to this
 
         # TODO: Currently ensuring roles are captured from text preceding cem/cem_phrase ... abstract out the 'to_give"
@@ -1521,8 +1502,8 @@ class _CemFactory:
         self.cem = kwargs.get(
             "cem",
             (
-                self.piezo_abbreviation_cem
-                | self.chemical_name_cem
+                self.leading_doped_piezo_name
+                | self.name_with_doped_label
                 | self.name_with_informal_label
                 | self.label_before_name
                 | self.lenient_name_with_bracketed_label
@@ -1640,13 +1621,12 @@ class _CemFactory:
         )
         self.compound_heading_style2 = kwargs.get(
             "compound_heading_style2",
-            (self.chemical_name | self.piezo_abbreviation_name)
-            + Optional(self.bracketed_after_name),
+            self.chemical_name + Optional(self.bracketed_after_name),
         )
         self.compound_heading_style3 = kwargs.get(
             "compound_heading_style2",
             self.synthesis_of
-            + (self.lenient_name | self.chemical_name | self.piezo_abbreviation_name)
+            + (self.lenient_name | self.chemical_name)
             + Optional(self.bracketed_after_name | self.comma_after_name),
         )  # Possibly redundant?
         self.compound_heading_style4 = kwargs.get(
@@ -1682,7 +1662,6 @@ class _CemFactory:
             (
                 # self.solvent_name | # removed for piezoelectric materials specifically
                 self.chemical_name
-                | self.piezo_abbreviation_name
                 | self.likely_abbreviation
                 | (
                     Start()
@@ -1707,8 +1686,8 @@ class _CemFactory:
             "labels_only",
             Group(
                 (
-                    self.doped_chemical_label
-                    | self.informal_chemical_label
+                    # self.doped_chemical_label |
+                    self.informal_chemical_label
                     | self.numeric
                     | Every([R(r"^([A-Z]\d{1,3})$"), Not(self.bcm | self.icm)])
                     | self.strict_chemical_label

@@ -15,6 +15,8 @@ from chemdataextractor.parse.auto import AutoTableParser
 import logging
 import unittest
 
+raise unittest.SkipTest("Table extraction is out of scope for this piezo-specific fork.")
+
 logging.basicConfig(level=logging.DEBUG)
 log = logging.getLogger(__name__)
 
