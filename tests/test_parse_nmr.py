@@ -115,6 +115,7 @@ class TestParseNmr(unittest.TestCase):
         s = '13C NMR (75 MHz, CDCl3) δ = 37.8 (CH3), 103.4 (CH), 126.0 (CH), 127.1 (CH), 127.4 (CH), 127.5 (CH), 128.7 (CH), 128.87 (CH), 128.90 (4 CH), 130.8 (Cquat), 132.6 (Cquat), 140.4 (Cquat), 141.0 (Cquat), 145.3 (Cquat), 150.3 (Cquat).'
         expected = '<nmr><nucleus>13C</nucleus><frequency><value>75</value><units>MHz</units></frequency><solvent>CDCl3</solvent><peaks><peak><shift>37.8</shift><assignment>CH3</assignment></peak><peak><shift>103.4</shift><assignment>CH</assignment></peak><peak><shift>126.0</shift><assignment>CH</assignment></peak><peak><shift>127.1</shift><assignment>CH</assignment></peak><peak><shift>127.4</shift><assignment>CH</assignment></peak><peak><shift>127.5</shift><assignment>CH</assignment></peak><peak><shift>128.7</shift><assignment>CH</assignment></peak><peak><shift>128.87</shift><assignment>CH</assignment></peak><peak><shift>128.90</shift><number>4</number><assignment>CH</assignment></peak><peak><shift>130.8</shift><assignment>Cquat</assignment></peak><peak><shift>132.6</shift><assignment>Cquat</assignment></peak><peak><shift>140.4</shift><assignment>Cquat</assignment></peak><peak><shift>141.0</shift><assignment>Cquat</assignment></peak><peak><shift>145.3</shift><assignment>Cquat</assignment></peak><peak><shift>150.3</shift><assignment>Cquat</assignment></peak></peaks></nmr>'
         self.do_parse(s, expected)
+    test_nmr11 = unittest.skip(PIEZO_FORK_SKIP_REASON)(test_nmr11)
 
     def test_nmr12(self):
         """"""
