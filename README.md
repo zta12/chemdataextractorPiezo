@@ -3,13 +3,13 @@ ChemDataExtractor Development for Piezoelectric Property Extraction
 
 This repository contains a development version of ChemDataExtractor that I used for piezoelectric materials information extraction in the paper accompanying this code release.
 
-For the GitHub submission, I kept the repository focused on:
+In the repository, there are:
 
 - the modified `chemdataextractor` source code
 - a compact reproducible pipeline in `example/`
 - tests and documentation already present in the project
 
-Large local evaluation folders, downloader workflows, and one-off research scripts were removed from `example`, but the release still keeps the custom piezoelectric models, the main sentence-extraction script, Snowball resources, and the cleaning step so a reviewer can follow the same workflow on bundled example papers.
+Large local evaluation folders, downloader workflows, and one-off research scripts were removed from `example`, but the release still keeps the custom piezoelectric models, the main sentence-extraction script, Snowball resources, and the cleaning step so a user can follow the same workflow on bundled example papers.
 
 
 Requirements
@@ -31,10 +31,10 @@ pip install -e .
 ```
 
 
-Reproduction Trail
+Example Workflow
 ------------------
 
-A compact end-to-end reviewer workflow is provided in `example/`.
+A compact end-to-end workflow is provided in `example/`.
 
 Step 1: extract raw records from a bundled paper
 
